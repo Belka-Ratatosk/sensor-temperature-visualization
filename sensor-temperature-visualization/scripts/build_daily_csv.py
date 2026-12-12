@@ -18,6 +18,18 @@ SOURCE_BY_FOLDER = {
     "zzcmcm789iygbqe946y9k5rsbr_termocosa_20241202-20261103": "termocosa_2024",
 }
 
+LOCATION_BY_SOURCE = {
+    "termocosa_2024": "Тункинская долина",
+    "termocosa_2025": "Боргойская степь (termocosa)",
+    "termostatica_tc": "Боргойская степь (termostatica)",
+}
+
+DEPTHS_BY_SOURCE = {
+    "termocosa_2024": {index: depth for index, depth in enumerate(range(0, 301, 30))},
+    "termocosa_2025": dict(zip(range(1, 13), (3, 28, 53, 78, 103, 128, 153, 178, 203, 228, 253, 278))),
+    "termostatica_tc": dict(zip(range(1, 16), (1, 19, 39, 59, 79, 99, 119, 139, 159, 179, 199, 219, 239, 259, 279))),
+}
+
 
 def parse_timestamp(value):
     return datetime.fromisoformat(value)
@@ -33,17 +45,14 @@ def parse_temperature(value):
 
 def read_file(path):
     with gzip.open(path, "rt", encoding="utf-8-sig", errors="replace", newline="") as stream:
-        sample = stream.readline().rstrip("\r\n")
-        has_header = sample.startswith("datetime,")
-        stream.seek(0)
         reader = csv.reader(stream)
-        if has_header:
-            header = next(reader)
-        else:
-            header = None
+        header = None
 
-        for values in reader:
+        for row_number, values in enumerate(reader):
             if not values or len(values) < 2:
+                continue
+            if row_number == 0 and values[0] == "datetime":
+                header = values
                 continue
             try:
                 timestamp = parse_timestamp(values[0])
@@ -72,6 +81,8 @@ def main():
             for timestamp, temperatures in read_file(path):
                 date = timestamp.date().isoformat()
                 for sensor_index, temperature in temperatures.items():
+                    if sensor_index not in DEPTHS_BY_SOURCE[source]:
+                        continue
                     if temperature is not None:
                         grouped[(source, date, sensor_index)].append(temperature)
                         records += 1
@@ -86,8 +97,10 @@ def main():
         writer.writerow(
             [
                 "date",
+                "location",
                 "source",
                 "sensor_column",
+                "depth_cm",
                 "reading_count",
                 "temp_mean_c",
                 "temp_min_c",
@@ -98,8 +111,10 @@ def main():
             writer.writerow(
                 [
                     date,
+                    LOCATION_BY_SOURCE[source],
                     source,
                     f"t{sensor_index}",
+                    DEPTHS_BY_SOURCE[source][sensor_index],
                     len(values),
                     f"{sum(values) / len(values):.4f}",
                     f"{min(values):.4f}",
