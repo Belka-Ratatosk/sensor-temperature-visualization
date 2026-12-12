@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this research toolkit when reusing its data pipeline or visualizations."
+title: "Sensor Temperature Visualization"
+version: "0.1.0"
+date-released: "2026-12-12"
+authors:
+  - family-names: Косова
+    given-names: Лада
+license: "LicenseRef-All-Rights-Reserved"

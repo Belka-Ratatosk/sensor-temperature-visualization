@@ -1,5 +1,7 @@
 # Sensor temperature visualization
 
+Author: Лада Косова.
+
 Заказчик: lada. Источник: Mattermost-тред `rc6t7iytktgd8fjwmpj48sc5fr`.
 
 Задача — показать изменение температуры по датчикам, расположенным на разной
@@ -14,3 +16,21 @@
 
 Дневной набор содержит 17 228 строк: Тункинская долина — 6 392, Боргойская
 степь `termocosa` — 4 821, Боргойская степь `termostatica` — 6 015.
+
+## Research environment
+
+The pinned Nix flake provides Python, pandas, SciPy, Matplotlib, Pandoc,
+Typst, and code-quality tools.
+
+```bash
+nix develop
+make data
+make check
+make lint
+```
+
+The notebook template is `notebooks/analysis-template.ipynb`; citation
+metadata is in `CITATION.cff`.
+
+Intermediate visualizations are generated with `make figures`; project agent
+rules and publication requirements are in `AGENTS.md`.

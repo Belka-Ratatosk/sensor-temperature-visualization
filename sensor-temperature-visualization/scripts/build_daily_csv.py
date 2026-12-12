@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+# Author: Лада Косова
+
 import csv
 import gzip
 import math
@@ -7,14 +9,14 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 RAW_ROOT = ROOT / "assets" / "raw"
 OUTPUT = ROOT / "data" / "daily_temperature_means.csv"
+TERMOSTATICA_FOLDER = "xwwd1ssztifruk5oawucizos6w_termostatica_tc_2025-09-19-2026-11-03"
 
 SOURCE_BY_FOLDER = {
     "s467t5grh3ge3yxqt6wfxjtzny_termocosa_20250919-20261103": "termocosa_2025",
-    "xwwd1ssztifruk5oawucizos6w_termostatica_tc_2025-09-19-2026-11-03": "termostatica_tc",
+    TERMOSTATICA_FOLDER: "termostatica_tc",
     "zzcmcm789iygbqe946y9k5rsbr_termocosa_20241202-20261103": "termocosa_2024",
 }
 
@@ -26,8 +28,20 @@ LOCATION_BY_SOURCE = {
 
 DEPTHS_BY_SOURCE = {
     "termocosa_2024": {index: depth for index, depth in enumerate(range(0, 301, 30))},
-    "termocosa_2025": dict(zip(range(1, 13), (3, 28, 53, 78, 103, 128, 153, 178, 203, 228, 253, 278))),
-    "termostatica_tc": dict(zip(range(1, 16), (1, 19, 39, 59, 79, 99, 119, 139, 159, 179, 199, 219, 239, 259, 279))),
+    "termocosa_2025": dict(
+        zip(
+            range(1, 13),
+            (3, 28, 53, 78, 103, 128, 153, 178, 203, 228, 253, 278),
+            strict=True,
+        )
+    ),
+    "termostatica_tc": dict(
+        zip(
+            range(1, 16),
+            (1, 19, 39, 59, 79, 99, 119, 139, 159, 179, 199, 219, 239, 259, 279),
+            strict=True,
+        )
+    ),
 }
 
 
@@ -44,7 +58,9 @@ def parse_temperature(value):
 
 
 def read_file(path):
-    with gzip.open(path, "rt", encoding="utf-8-sig", errors="replace", newline="") as stream:
+    with gzip.open(
+        path, "rt", encoding="utf-8-sig", errors="replace", newline=""
+    ) as stream:
         reader = csv.reader(stream)
         header = None
 
@@ -59,7 +75,10 @@ def read_file(path):
             except ValueError:
                 continue
             if header is None:
-                header = ["datetime", *(f"channel_{index}" for index in range(1, len(values)))]
+                header = [
+                    "datetime",
+                    *(f"channel_{index}" for index in range(1, len(values))),
+                ]
             temperatures = {
                 index: parse_temperature(value)
                 for index, value in enumerate(values[1:])

@@ -1,0 +1,21 @@
+[project]
+name = "sensor-temperature-visualization"
+version = "0.1.0"
+description = "Research toolkit for submerged temperature-sensor visualization"
+authors = [{ name = "Лада Косова" }]
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

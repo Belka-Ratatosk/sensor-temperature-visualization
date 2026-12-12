@@ -1,0 +1,22 @@
+# Author: Лада Косова
+
+figure.facecolor: white
+figure.dpi: 120
+figure.titlesize: 16
+axes.facecolor: white
+axes.grid: true
+axes.titlesize: 14
+axes.labelsize: 12
+axes.labelcolor: "#1b1b1b"
+axes.edgecolor: "#5f6368"
+axes.spines.top: false
+axes.spines.right: false
+grid.color: "#d9d9d9"
+grid.alpha: 0.45
+legend.frameon: false
+legend.fontsize: 10
+xtick.labelsize: 10
+ytick.labelsize: 10
+savefig.dpi: 300
+savefig.bbox: tight
+savefig.facecolor: white

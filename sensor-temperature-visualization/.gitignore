@@ -1,3 +1,8 @@
 assets/raw/
 assets/*.zip
 __pycache__/
+.ipynb_checkpoints/
+.ruff_cache/
+.pytest_cache/
+.quarto/
+.nix-dev-shell
