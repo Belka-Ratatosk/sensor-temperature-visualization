@@ -34,3 +34,6 @@ metadata is in `CITATION.cff`.
 
 Intermediate visualizations are generated with `make figures`; project agent
 rules and publication requirements are in `AGENTS.md`.
+
+Техническая документация конвейера, кода, библиотек и графиков:
+`docs/project-technical-documentation.md`.
