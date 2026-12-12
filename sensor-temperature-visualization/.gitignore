@@ -1,0 +1,3 @@
+assets/raw/
+assets/*.zip
+__pycache__/
