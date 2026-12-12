@@ -57,7 +57,52 @@ def plot_location(frame, location, output_path):
         va="bottom",
         fontsize=9,
     )
-    fig.savefig(output_path)
+    fig.savefig(output_path, metadata={"Author": "Лада Косова"})
+    plt.close(fig)
+    return fig
+
+
+def plot_location_lines(frame, location, output_path):
+    """Нарисовать температуру как линии: одна непрерывная линия — одна глубина."""
+    matrix = frame.pivot(index="date", columns="depth_cm", values="temp_mean_c")
+    depths = sorted(matrix.columns)
+    start = frame["date"].min().strftime("%Y-%m-%d")
+    end = frame["date"].max().strftime("%Y-%m-%d")
+    palette = plt.get_cmap("turbo", len(depths))
+
+    fig, ax = plt.subplots(figsize=(14, 7.5))
+    for position, depth in enumerate(depths):
+        color = palette(position / max(len(depths) - 1, 1))
+        ax.plot(
+            matrix.index,
+            matrix[depth],
+            label=f"{depth} см",
+            color=color,
+            linewidth=1.5,
+            alpha=0.92,
+        )
+
+    ax.set_title(f"{location} — температура по глубинам")
+    ax.set_xlabel("Дата")
+    ax.set_ylabel("Температура, °C")
+    ax.xaxis.set_major_locator(mdates.MonthLocator(interval=2))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m"))
+    ax.legend(
+        title="Глубина датчика",
+        loc="center left",
+        bbox_to_anchor=(1.02, 0.5),
+    )
+    fig.autofmt_xdate()
+    fig.text(
+        0.01,
+        0.01,
+        f"Период: {start} — {end}. Дневные средние по валидным наблюдениям; "
+        "пропущенные дни не соединяются.",
+        ha="left",
+        va="bottom",
+        fontsize=9,
+    )
+    fig.savefig(output_path, metadata={"Author": "Лада Косова"})
     plt.close(fig)
     return fig
 
@@ -65,9 +110,10 @@ def plot_location(frame, location, output_path):
 def main():
     FIGURES.mkdir(parents=True, exist_ok=True)
     data = pd.read_csv(DATA, parse_dates=["date"])
-    pdf_path = FIGURES / "temperature-heatmaps-intermediate.pdf"
+    heatmap_pdf_path = FIGURES / "temperature-heatmaps-intermediate.pdf"
+    heatmap_metadata = {"Author": "Лада Косова", "Title": "Temperature heatmaps by depth"}
 
-    with PdfPages(pdf_path) as pdf:
+    with PdfPages(heatmap_pdf_path, metadata=heatmap_metadata) as pdf:
         for location, frame in data.groupby("location", sort=False):
             slug = LOCATION_PROFILES[location]
             start = frame["date"].min().strftime("%Y%m%d")
@@ -77,7 +123,21 @@ def main():
             pdf.savefig(figure)
             print(output_path.relative_to(ROOT))
 
-    print(pdf_path.relative_to(ROOT))
+    print(heatmap_pdf_path.relative_to(ROOT))
+
+    line_pdf_path = FIGURES / "temperature-lines-intermediate.pdf"
+    line_metadata = {"Author": "Лада Косова", "Title": "Temperature lines by depth"}
+    with PdfPages(line_pdf_path, metadata=line_metadata) as pdf:
+        for location, frame in data.groupby("location", sort=False):
+            slug = LOCATION_PROFILES[location]
+            start = frame["date"].min().strftime("%Y%m%d")
+            end = frame["date"].max().strftime("%Y%m%d")
+            output_path = FIGURES / f"{slug}-temperature-lines-{start}-{end}.png"
+            figure = plot_location_lines(frame, location, output_path)
+            pdf.savefig(figure)
+            print(output_path.relative_to(ROOT))
+
+    print(line_pdf_path.relative_to(ROOT))
 
 
 if __name__ == "__main__":
