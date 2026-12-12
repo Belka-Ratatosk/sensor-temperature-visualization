@@ -1,10 +1,13 @@
 # Author: Лада Косова
 PYTHON := python
 
-.PHONY: data figures format lint check publish
+.PHONY: data audit figures format lint check publish
 
 data:
 	$(PYTHON) scripts/build_daily_csv.py
+
+audit:
+	$(PYTHON) scripts/audit_data_quality.py
 
 figures:
 	$(PYTHON) scripts/make_intermediate_figures.py

@@ -1,0 +1,1126 @@
+{
+  "duplicate_date_source_depth_rows": [],
+  "temperature_order_violation_rows": 0,
+  "sources": {
+    "termocosa_2024": {
+      "location": "Тункинская долина",
+      "locations_match_expected": true,
+      "depths_match_expected": true,
+      "rows": 6392,
+      "expected_days": 702,
+      "days_with_any_data": 620,
+      "days_without_any_data": 82,
+      "actual_date_min": "2024-12-02",
+      "actual_date_max": "2026-11-03",
+      "expected_date_min": "2024-12-02",
+      "expected_date_max": "2026-11-03",
+      "expected_depth_day_cells": 7722,
+      "present_depth_day_cells": 6392,
+      "missing_depth_day_cells": 1330,
+      "missing_depth_days_when_day_exists": 428,
+      "missing_by_depth_cm": {
+        "0": 510,
+        "30": 82,
+        "60": 82,
+        "90": 82,
+        "120": 82,
+        "150": 82,
+        "180": 82,
+        "210": 82,
+        "240": 82,
+        "270": 82,
+        "300": 82
+      },
+      "longest_gap_by_depth_cm": {
+        "0": {
+          "start": "2025-06-20",
+          "end": "2026-11-03",
+          "days": 502
+        },
+        "30": {
+          "start": "2025-06-20",
+          "end": "2025-08-20",
+          "days": 62
+        },
+        "60": {
+          "start": "2025-06-20",
+          "end": "2025-08-20",
+          "days": 62
+        },
+        "90": {
+          "start": "2025-06-20",
+          "end": "2025-08-20",
+          "days": 62
+        },
+        "120": {
+          "start": "2025-06-20",
+          "end": "2025-08-20",
+          "days": 62
+        },
+        "150": {
+          "start": "2025-06-20",
+          "end": "2025-08-20",
+          "days": 62
+        },
+        "180": {
+          "start": "2025-06-20",
+          "end": "2025-08-20",
+          "days": 62
+        },
+        "210": {
+          "start": "2025-06-20",
+          "end": "2025-08-20",
+          "days": 62
+        },
+        "240": {
+          "start": "2025-06-20",
+          "end": "2025-08-20",
+          "days": 62
+        },
+        "270": {
+          "start": "2025-06-20",
+          "end": "2025-08-20",
+          "days": 62
+        },
+        "300": {
+          "start": "2025-06-20",
+          "end": "2025-08-20",
+          "days": 62
+        }
+      },
+      "fully_missing_date_runs": [
+        {
+          "start": "2025-02-10",
+          "end": "2025-02-17",
+          "days": 8
+        },
+        {
+          "start": "2025-06-20",
+          "end": "2025-08-20",
+          "days": 62
+        },
+        {
+          "start": "2025-09-06",
+          "end": "2025-09-06",
+          "days": 1
+        },
+        {
+          "start": "2026-03-27",
+          "end": "2026-04-06",
+          "days": 11
+        }
+      ],
+      "reading_count_min": 6,
+      "reading_count_median": 1439.0,
+      "reading_count_max": 1440,
+      "low_coverage_threshold_strict": 720,
+      "low_coverage_rows": [
+        {
+          "date": "2025-06-19",
+          "depth_cm": 0,
+          "reading_count": 6
+        },
+        {
+          "date": "2025-06-19",
+          "depth_cm": 30,
+          "reading_count": 6
+        },
+        {
+          "date": "2025-06-19",
+          "depth_cm": 60,
+          "reading_count": 6
+        },
+        {
+          "date": "2025-06-19",
+          "depth_cm": 90,
+          "reading_count": 6
+        },
+        {
+          "date": "2025-06-19",
+          "depth_cm": 120,
+          "reading_count": 6
+        },
+        {
+          "date": "2025-06-19",
+          "depth_cm": 150,
+          "reading_count": 6
+        },
+        {
+          "date": "2025-06-19",
+          "depth_cm": 180,
+          "reading_count": 6
+        },
+        {
+          "date": "2025-06-19",
+          "depth_cm": 210,
+          "reading_count": 6
+        },
+        {
+          "date": "2025-06-19",
+          "depth_cm": 240,
+          "reading_count": 6
+        },
+        {
+          "date": "2025-06-19",
+          "depth_cm": 270,
+          "reading_count": 6
+        },
+        {
+          "date": "2025-06-19",
+          "depth_cm": 300,
+          "reading_count": 6
+        },
+        {
+          "date": "2026-05-07",
+          "depth_cm": 210,
+          "reading_count": 12
+        },
+        {
+          "date": "2026-06-04",
+          "depth_cm": 180,
+          "reading_count": 12
+        },
+        {
+          "date": "2026-05-08",
+          "depth_cm": 210,
+          "reading_count": 15
+        },
+        {
+          "date": "2026-05-06",
+          "depth_cm": 210,
+          "reading_count": 19
+        },
+        {
+          "date": "2026-06-05",
+          "depth_cm": 180,
+          "reading_count": 29
+        },
+        {
+          "date": "2026-05-09",
+          "depth_cm": 210,
+          "reading_count": 43
+        },
+        {
+          "date": "2026-06-03",
+          "depth_cm": 180,
+          "reading_count": 68
+        },
+        {
+          "date": "2026-05-05",
+          "depth_cm": 210,
+          "reading_count": 83
+        },
+        {
+          "date": "2024-12-25",
+          "depth_cm": 210,
+          "reading_count": 91
+        },
+        {
+          "date": "2026-05-10",
+          "depth_cm": 210,
+          "reading_count": 99
+        },
+        {
+          "date": "2026-06-06",
+          "depth_cm": 180,
+          "reading_count": 145
+        },
+        {
+          "date": "2026-03-10",
+          "depth_cm": 210,
+          "reading_count": 166
+        },
+        {
+          "date": "2026-05-04",
+          "depth_cm": 210,
+          "reading_count": 196
+        },
+        {
+          "date": "2025-01-22",
+          "depth_cm": 270,
+          "reading_count": 211
+        },
+        {
+          "date": "2026-06-06",
+          "depth_cm": 120,
+          "reading_count": 213
+        },
+        {
+          "date": "2025-01-22",
+          "depth_cm": 90,
+          "reading_count": 241
+        },
+        {
+          "date": "2025-01-22",
+          "depth_cm": 210,
+          "reading_count": 241
+        },
+        {
+          "date": "2025-01-22",
+          "depth_cm": 0,
+          "reading_count": 242
+        },
+        {
+          "date": "2025-01-22",
+          "depth_cm": 30,
+          "reading_count": 242
+        }
+      ],
+      "temperature_order_violations": 0
+    },
+    "termocosa_2025": {
+      "location": "Боргойская степь (termocosa)",
+      "locations_match_expected": true,
+      "depths_match_expected": true,
+      "rows": 4821,
+      "expected_days": 411,
+      "days_with_any_data": 402,
+      "days_without_any_data": 9,
+      "actual_date_min": "2025-09-19",
+      "actual_date_max": "2026-11-03",
+      "expected_date_min": "2025-09-19",
+      "expected_date_max": "2026-11-03",
+      "expected_depth_day_cells": 4932,
+      "present_depth_day_cells": 4821,
+      "missing_depth_day_cells": 111,
+      "missing_depth_days_when_day_exists": 3,
+      "missing_by_depth_cm": {
+        "3": 9,
+        "28": 9,
+        "53": 9,
+        "78": 9,
+        "103": 9,
+        "128": 9,
+        "153": 9,
+        "178": 9,
+        "203": 9,
+        "228": 10,
+        "253": 10,
+        "278": 10
+      },
+      "longest_gap_by_depth_cm": {
+        "3": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "28": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "53": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "78": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "103": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "128": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "153": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "178": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "203": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "228": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "253": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "278": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        }
+      },
+      "fully_missing_date_runs": [
+        {
+          "start": "2025-12-23",
+          "end": "2025-12-23",
+          "days": 1
+        },
+        {
+          "start": "2026-01-12",
+          "end": "2026-01-12",
+          "days": 1
+        },
+        {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        {
+          "start": "2026-01-25",
+          "end": "2026-01-25",
+          "days": 1
+        },
+        {
+          "start": "2026-01-28",
+          "end": "2026-01-28",
+          "days": 1
+        },
+        {
+          "start": "2026-02-04",
+          "end": "2026-02-04",
+          "days": 1
+        },
+        {
+          "start": "2026-02-06",
+          "end": "2026-02-06",
+          "days": 1
+        },
+        {
+          "start": "2026-02-22",
+          "end": "2026-02-22",
+          "days": 1
+        }
+      ],
+      "reading_count_min": 1,
+      "reading_count_median": 1440,
+      "reading_count_max": 1440,
+      "low_coverage_threshold_strict": 720,
+      "low_coverage_rows": [
+        {
+          "date": "2026-01-27",
+          "depth_cm": 3,
+          "reading_count": 1
+        },
+        {
+          "date": "2026-01-27",
+          "depth_cm": 28,
+          "reading_count": 1
+        },
+        {
+          "date": "2026-01-27",
+          "depth_cm": 53,
+          "reading_count": 1
+        },
+        {
+          "date": "2026-01-27",
+          "depth_cm": 78,
+          "reading_count": 1
+        },
+        {
+          "date": "2026-01-27",
+          "depth_cm": 103,
+          "reading_count": 1
+        },
+        {
+          "date": "2026-01-27",
+          "depth_cm": 128,
+          "reading_count": 1
+        },
+        {
+          "date": "2026-01-27",
+          "depth_cm": 153,
+          "reading_count": 1
+        },
+        {
+          "date": "2026-01-27",
+          "depth_cm": 178,
+          "reading_count": 1
+        },
+        {
+          "date": "2026-01-27",
+          "depth_cm": 203,
+          "reading_count": 1
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 28,
+          "reading_count": 296
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 253,
+          "reading_count": 296
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 3,
+          "reading_count": 297
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 53,
+          "reading_count": 297
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 78,
+          "reading_count": 297
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 103,
+          "reading_count": 297
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 128,
+          "reading_count": 297
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 153,
+          "reading_count": 297
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 178,
+          "reading_count": 297
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 203,
+          "reading_count": 297
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 228,
+          "reading_count": 297
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 278,
+          "reading_count": 297
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 278,
+          "reading_count": 514
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 253,
+          "reading_count": 516
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 228,
+          "reading_count": 524
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 203,
+          "reading_count": 534
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 3,
+          "reading_count": 544
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 28,
+          "reading_count": 544
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 53,
+          "reading_count": 544
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 78,
+          "reading_count": 544
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 103,
+          "reading_count": 544
+        }
+      ],
+      "temperature_order_violations": 0
+    },
+    "termostatica_tc": {
+      "location": "Боргойская степь (termostatica)",
+      "locations_match_expected": true,
+      "depths_match_expected": true,
+      "rows": 6015,
+      "expected_days": 411,
+      "days_with_any_data": 401,
+      "days_without_any_data": 10,
+      "actual_date_min": "2025-09-19",
+      "actual_date_max": "2026-11-03",
+      "expected_date_min": "2025-09-19",
+      "expected_date_max": "2026-11-03",
+      "expected_depth_day_cells": 6165,
+      "present_depth_day_cells": 6015,
+      "missing_depth_day_cells": 150,
+      "missing_depth_days_when_day_exists": 0,
+      "missing_by_depth_cm": {
+        "1": 10,
+        "19": 10,
+        "39": 10,
+        "59": 10,
+        "79": 10,
+        "99": 10,
+        "119": 10,
+        "139": 10,
+        "159": 10,
+        "179": 10,
+        "199": 10,
+        "219": 10,
+        "239": 10,
+        "259": 10,
+        "279": 10
+      },
+      "longest_gap_by_depth_cm": {
+        "1": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "19": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "39": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "59": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "79": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "99": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "119": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "139": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "159": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "179": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "199": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "219": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "239": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "259": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        "279": {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        }
+      },
+      "fully_missing_date_runs": [
+        {
+          "start": "2025-12-23",
+          "end": "2025-12-23",
+          "days": 1
+        },
+        {
+          "start": "2026-01-12",
+          "end": "2026-01-12",
+          "days": 1
+        },
+        {
+          "start": "2026-01-14",
+          "end": "2026-01-15",
+          "days": 2
+        },
+        {
+          "start": "2026-01-25",
+          "end": "2026-01-25",
+          "days": 1
+        },
+        {
+          "start": "2026-01-27",
+          "end": "2026-01-28",
+          "days": 2
+        },
+        {
+          "start": "2026-02-04",
+          "end": "2026-02-04",
+          "days": 1
+        },
+        {
+          "start": "2026-02-06",
+          "end": "2026-02-06",
+          "days": 1
+        },
+        {
+          "start": "2026-02-22",
+          "end": "2026-02-22",
+          "days": 1
+        }
+      ],
+      "reading_count_min": 780,
+      "reading_count_median": 3782,
+      "reading_count_max": 3790,
+      "low_coverage_threshold_strict": 1891,
+      "low_coverage_rows": [
+        {
+          "date": "2026-02-05",
+          "depth_cm": 1,
+          "reading_count": 780
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 19,
+          "reading_count": 780
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 39,
+          "reading_count": 780
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 59,
+          "reading_count": 780
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 79,
+          "reading_count": 780
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 99,
+          "reading_count": 780
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 119,
+          "reading_count": 780
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 139,
+          "reading_count": 780
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 159,
+          "reading_count": 780
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 179,
+          "reading_count": 780
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 199,
+          "reading_count": 780
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 219,
+          "reading_count": 780
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 239,
+          "reading_count": 780
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 259,
+          "reading_count": 780
+        },
+        {
+          "date": "2026-02-05",
+          "depth_cm": 279,
+          "reading_count": 780
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 1,
+          "reading_count": 1309
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 19,
+          "reading_count": 1309
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 39,
+          "reading_count": 1309
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 59,
+          "reading_count": 1309
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 79,
+          "reading_count": 1309
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 99,
+          "reading_count": 1309
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 119,
+          "reading_count": 1309
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 139,
+          "reading_count": 1309
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 159,
+          "reading_count": 1309
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 179,
+          "reading_count": 1309
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 199,
+          "reading_count": 1309
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 219,
+          "reading_count": 1309
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 239,
+          "reading_count": 1309
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 259,
+          "reading_count": 1309
+        },
+        {
+          "date": "2026-10-13",
+          "depth_cm": 279,
+          "reading_count": 1309
+        }
+      ],
+      "temperature_order_violations": 0
+    }
+  },
+  "raw_inventory": {
+    "termocosa_2024": {
+      "raw_files": 690,
+      "raw_file_dates": 690,
+      "files_with_timestamp_but_no_selected_values": 70,
+      "headerless_files": 0,
+      "headerless_file_names": [],
+      "wrong_date_files": [],
+      "files_without_selected_values": 70,
+      "files_without_selected_values_dates": [
+        "2025-02-10",
+        "2025-02-11",
+        "2025-02-12",
+        "2025-02-13",
+        "2025-02-14",
+        "2025-02-15",
+        "2025-02-16",
+        "2025-02-17",
+        "2025-06-20",
+        "2025-06-21",
+        "2025-06-22",
+        "2025-06-23",
+        "2025-06-24",
+        "2025-06-25",
+        "2025-06-26",
+        "2025-06-27",
+        "2025-06-28",
+        "2025-06-29",
+        "2025-06-30",
+        "2025-07-01",
+        "2025-07-02",
+        "2025-07-03",
+        "2025-07-04",
+        "2025-07-05",
+        "2025-07-06",
+        "2025-07-07",
+        "2025-07-08",
+        "2025-07-09",
+        "2025-07-10",
+        "2025-07-11",
+        "2025-07-12",
+        "2025-07-13",
+        "2025-07-14",
+        "2025-07-15",
+        "2025-07-16",
+        "2025-07-17",
+        "2025-07-18",
+        "2025-07-19",
+        "2025-07-20",
+        "2025-07-21",
+        "2025-07-22",
+        "2025-07-23",
+        "2025-07-24",
+        "2025-07-25",
+        "2025-07-26",
+        "2025-07-27",
+        "2025-07-28",
+        "2025-07-29",
+        "2025-07-30",
+        "2025-07-31",
+        "2025-08-01",
+        "2025-08-02",
+        "2025-08-03",
+        "2025-08-04",
+        "2025-08-05",
+        "2025-08-06",
+        "2025-08-07",
+        "2025-08-08",
+        "2025-08-09",
+        "2025-08-10",
+        "2025-08-11",
+        "2025-08-12",
+        "2025-08-13",
+        "2025-08-14",
+        "2025-08-15",
+        "2025-08-16",
+        "2025-08-17",
+        "2025-08-18",
+        "2025-08-19",
+        "2025-08-20"
+      ],
+      "missing_day_reasons": {
+        "no_raw_file": [
+          "2025-09-06",
+          "2026-03-27",
+          "2026-03-28",
+          "2026-03-29",
+          "2026-03-30",
+          "2026-03-31",
+          "2026-04-01",
+          "2026-04-02",
+          "2026-04-03",
+          "2026-04-04",
+          "2026-04-05",
+          "2026-04-06"
+        ],
+        "raw_file_without_selected_values": [
+          "2025-02-10",
+          "2025-02-11",
+          "2025-02-12",
+          "2025-02-13",
+          "2025-02-14",
+          "2025-02-15",
+          "2025-02-16",
+          "2025-02-17",
+          "2025-06-20",
+          "2025-06-21",
+          "2025-06-22",
+          "2025-06-23",
+          "2025-06-24",
+          "2025-06-25",
+          "2025-06-26",
+          "2025-06-27",
+          "2025-06-28",
+          "2025-06-29",
+          "2025-06-30",
+          "2025-07-01",
+          "2025-07-02",
+          "2025-07-03",
+          "2025-07-04",
+          "2025-07-05",
+          "2025-07-06",
+          "2025-07-07",
+          "2025-07-08",
+          "2025-07-09",
+          "2025-07-10",
+          "2025-07-11",
+          "2025-07-12",
+          "2025-07-13",
+          "2025-07-14",
+          "2025-07-15",
+          "2025-07-16",
+          "2025-07-17",
+          "2025-07-18",
+          "2025-07-19",
+          "2025-07-20",
+          "2025-07-21",
+          "2025-07-22",
+          "2025-07-23",
+          "2025-07-24",
+          "2025-07-25",
+          "2025-07-26",
+          "2025-07-27",
+          "2025-07-28",
+          "2025-07-29",
+          "2025-07-30",
+          "2025-07-31",
+          "2025-08-01",
+          "2025-08-02",
+          "2025-08-03",
+          "2025-08-04",
+          "2025-08-05",
+          "2025-08-06",
+          "2025-08-07",
+          "2025-08-08",
+          "2025-08-09",
+          "2025-08-10",
+          "2025-08-11",
+          "2025-08-12",
+          "2025-08-13",
+          "2025-08-14",
+          "2025-08-15",
+          "2025-08-16",
+          "2025-08-17",
+          "2025-08-18",
+          "2025-08-19",
+          "2025-08-20"
+        ]
+      }
+    },
+    "termocosa_2025": {
+      "raw_files": 410,
+      "raw_file_dates": 410,
+      "files_with_timestamp_but_no_selected_values": 8,
+      "headerless_files": 8,
+      "headerless_file_names": [
+        "termocosa_2025-12-25.csv.gz",
+        "termocosa_2025-12-24.csv.gz",
+        "termocosa_2026-02-07.csv.gz",
+        "termocosa_2026-01-13.csv.gz",
+        "termocosa_2026-01-17.csv.gz",
+        "termocosa_2026-01-16.csv.gz",
+        "termocosa_2026-02-05.csv.gz",
+        "termocosa_2026-01-26.csv.gz"
+      ],
+      "wrong_date_files": [],
+      "files_without_selected_values": 8,
+      "files_without_selected_values_dates": [
+        "2025-12-23",
+        "2026-01-12",
+        "2026-01-14",
+        "2026-01-15",
+        "2026-01-25",
+        "2026-02-04",
+        "2026-02-06",
+        "2026-02-22"
+      ],
+      "missing_day_reasons": {
+        "no_raw_file": [
+          "2026-01-28"
+        ],
+        "raw_file_without_selected_values": [
+          "2025-12-23",
+          "2026-01-12",
+          "2026-01-14",
+          "2026-01-15",
+          "2026-01-25",
+          "2026-02-04",
+          "2026-02-06",
+          "2026-02-22"
+        ]
+      }
+    },
+    "termostatica_tc": {
+      "raw_files": 409,
+      "raw_file_dates": 409,
+      "files_with_timestamp_but_no_selected_values": 8,
+      "headerless_files": 2,
+      "headerless_file_names": [
+        "termostatica_tc_2026-01-26.csv.gz",
+        "termostatica_tc_2026-02-23.csv.gz"
+      ],
+      "wrong_date_files": [],
+      "files_without_selected_values": 8,
+      "files_without_selected_values_dates": [
+        "2025-12-23",
+        "2026-01-12",
+        "2026-01-14",
+        "2026-01-15",
+        "2026-01-25",
+        "2026-02-04",
+        "2026-02-06",
+        "2026-02-22"
+      ],
+      "missing_day_reasons": {
+        "no_raw_file": [
+          "2026-01-27",
+          "2026-01-28"
+        ],
+        "raw_file_without_selected_values": [
+          "2025-12-23",
+          "2026-01-12",
+          "2026-01-14",
+          "2026-01-15",
+          "2026-01-25",
+          "2026-02-04",
+          "2026-02-06",
+          "2026-02-22"
+        ]
+      }
+    }
+  }
+}

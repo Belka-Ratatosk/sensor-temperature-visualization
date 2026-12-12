@@ -99,12 +99,15 @@ def main():
             records = 0
             for timestamp, temperatures in read_file(path):
                 date = timestamp.date().isoformat()
+                valid_readings = False
                 for sensor_index, temperature in temperatures.items():
                     if sensor_index not in DEPTHS_BY_SOURCE[source]:
                         continue
                     if temperature is not None:
                         grouped[(source, date, sensor_index)].append(temperature)
-                        records += 1
+                        valid_readings = True
+                if valid_readings:
+                    records += 1
             if records:
                 processed_files += 1
             else:
