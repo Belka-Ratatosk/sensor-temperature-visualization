@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Температурный профиль грунта: научный отчёт</title>
+  <style>
+    @page { size: A4; margin: 20mm 18mm 18mm; }
+    html { print-color-adjust: exact; }
+    body { margin: 0; color: #17212b; font: 10.5pt/1.48 "Times New Roman", "Liberation Serif", serif; }
+    .cover { height: 245mm; display: grid; align-content: center; justify-items: center; text-align: center; }
+    .kind { text-transform: uppercase; letter-spacing: .16em; font-size: 9pt; color: #506174; }
+    h1 { max-width: 165mm; margin: 14mm 0 6mm; font-size: 22pt; line-height: 1.25; }
+    .subtitle { max-width: 150mm; margin: 0; font-size: 13pt; }
+    .cover-meta { margin-top: 20mm; font-size: 11pt; }
+    h2 { margin: 0 0 5mm; font-size: 14pt; line-height: 1.25; }
+    h3 { margin: 6mm 0 2mm; font-size: 11.5pt; }
+    p { margin: 0 0 3mm; text-align: justify; hyphens: auto; }
+    section { break-inside: avoid; }
+    .figure-page { break-before: page; padding-top: 2mm; }
+    .figure-page img { display: block; width: 100%; max-height: 196mm; object-fit: contain; border: .2pt solid #d6dbe2; }
+    figcaption { margin-top: 4mm; font-size: 9.5pt; line-height: 1.38; text-align: justify; }
+    .method-list { margin: 0; padding-left: 5mm; }
+    .method-list li { margin-bottom: 1.5mm; }
+    .data-line { margin-top: 8mm; font-size: 9.5pt; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="kind">Научно-аналитический отчёт</div>
+    <h1>Температурный профиль грунта на разной глубине</h1>
+    <p class="subtitle">Тункинская долина и Боргойская степь, 02.12.2024—03.11.2026</p>
+    <div class="cover-meta">
+      Автор и ответственность за метаданные: Лада Косова<br>
+      Дата отчёта: 13 декабря 2026 г.<br>
+      Визуализация: 9 рисунков
+    </div>
+  </section>
+
+  <section>
+    <h2>Аннотация</h2>
+    <p>Отчёт представляет температурные наблюдения трёх заглублённых датчиковых цепочек. Для каждой серии построены температурная карта «дата—глубина», временные линии по глубинам и профиль амплитуд. Материалы позволяют оценить сезонный ход температуры и его затухание с глубиной.</p>
+    <p>Показания агрегированы в дневные значения без заполнения пропусков. Сбойные и физически неправдоподобные значения исключены; пустые области обозначают отсутствие валидных наблюдений.</p>
+
+    <h2>Материалы и методы</h2>
+    <ul class="method-list">
+      <li>Использованы три серии логгеров: <strong>termocosa_2024</strong> (Тункинская долина), <strong>termocosa_2025</strong> и <strong>termostatica_tc</strong> (Боргойская степь).</li>
+      <li>Глубины приведены в сантиметрах от поверхности. Служебные каналы t0 в Боргойской степи исключены.</li>
+      <li>Значения вне диапазона −60…45 °C отбракованы. Сбойная строка логгера termocosa_2024 за 2025-02-09 04:51:00 удалена целиком.</li>
+      <li>Для каждых даты, серии и глубины рассчитаны число наблюдений, среднее, минимум и максимум.</li>
+      <li>Пропуски не интерполировались. Температура на картах и линиях указана в °C; амплитуда — в K.</li>
+    </ul>
+
+    <h3>Доступность данных</h3>
+    <p>Исходный дневной набор содержит 17 228 строк: Тункинская долина — 6 392, серия termocosa — 4 821, серия termostatica — 6 015. Файл <code>data/daily_temperature_means.csv</code> содержит дату, место, серию, канал, глубину, число наблюдений и статистики температуры.</p>
+    <p class="data-line">Рисунки 1—9 воспроизводятся из дневного набора командой <code>make figures</code>; настоящий отчёт — командой <code>make report</code>.</p>
+  </section>
+  <section class="figure-page"><h2>Рисунок 1. Тункинская долина: температурная карта</h2><img src="../figures/tunka-valley-temperature-heatmap-20241202-20261103.png" alt="Тункинская долина: температурная карта"><figcaption><strong>Рисунок 1.</strong> Дневные средние температуры по дате и глубине. Светлые ячейки означают отсутствие валидных наблюдений. Глубина указана в сантиметрах, температура — в градусах Цельсия.</figcaption></section><section class="figure-page"><h2>Рисунок 2. Тункинская долина: температура по глубинам</h2><img src="../figures/tunka-valley-temperature-lines-20241202-20261103.png" alt="Тункинская долина: температура по глубинам"><figcaption><strong>Рисунок 2.</strong> Дневные средние значения температуры; каждая линия соответствует одному датчику. Разрывы линий показывают дни без наблюдений, данные не интерполированы.</figcaption></section><section class="figure-page"><h2>Рисунок 3. Тункинская долина: амплитуды температуры</h2><img src="../figures/tunka-valley-temperature-amplitude-20241202-20261103.png" alt="Тункинская долина: амплитуды температуры"><figcaption><strong>Рисунок 3.</strong> Разность между максимумом и минимумом температуры за весь период наблюдений. По оси глубин — сантиметры, по оси амплитуд — кельвины.</figcaption></section><section class="figure-page"><h2>Рисунок 4. Боргойская степь, termocosa: температурная карта</h2><img src="../figures/borgoy-steppe-termocosa-temperature-heatmap-20250919-20261103.png" alt="Боргойская степь, termocosa: температурная карта"><figcaption><strong>Рисунок 4.</strong> Дневные средние температуры для серии termocosa. Служебный канал t0 исключён; глубины заданы цепочкой датчиков.</figcaption></section><section class="figure-page"><h2>Рисунок 5. Боргойская степь, termocosa: температура по глубинам</h2><img src="../figures/borgoy-steppe-termocosa-temperature-lines-20250919-20261103.png" alt="Боргойская степь, termocosa: температура по глубинам"><figcaption><strong>Рисунок 5.</strong> Дневные средние значения для каждой глубины серии termocosa. Пустые точки соответствуют отсутствию валидных наблюдений.</figcaption></section><section class="figure-page"><h2>Рисунок 6. Боргойская степь, termocosa: амплитуды температуры</h2><img src="../figures/borgoy-steppe-termocosa-temperature-amplitude-20250919-20261103.png" alt="Боргойская степь, termocosa: амплитуды температуры"><figcaption><strong>Рисунок 6.</strong> Профиль амплитуд после исключения значений вне физического диапазона −60…45 °C.</figcaption></section><section class="figure-page"><h2>Рисунок 7. Боргойская степь, termostatica: температурная карта</h2><img src="../figures/borgoy-steppe-termostatica-temperature-heatmap-20250919-20261103.png" alt="Боргойская степь, termostatica: температурная карта"><figcaption><strong>Рисунок 7.</strong> Дневные средние температуры для серии termostatica. Служебный канал t0 не используется.</figcaption></section><section class="figure-page"><h2>Рисунок 8. Боргойская степь, termostatica: температура по глубинам</h2><img src="../figures/borgoy-steppe-termostatica-temperature-lines-20250919-20261103.png" alt="Боргойская степь, termostatica: температура по глубинам"><figcaption><strong>Рисунок 8.</strong> Изменение дневных средних температур на каждой глубине серии termostatica.</figcaption></section><section class="figure-page"><h2>Рисунок 9. Боргойская степь, termostatica: амплитуды температуры</h2><img src="../figures/borgoy-steppe-termostatica-temperature-amplitude-20250919-20261103.png" alt="Боргойская степь, termostatica: амплитуды температуры"><figcaption><strong>Рисунок 9.</strong> Профиль температурных амплитуд для серии termostatica. Разность температур численно одинакова в °C и K.</figcaption></section>
+</body>
+</html>

@@ -23,8 +23,10 @@ Author: Лада Косова.
   место, серия, канал, глубина, число наблюдений, среднее, минимум и максимум;
 - `assets/figures/` — 9 PNG: тепловые карты, линии по глубинам и амплитуды
   для трёх серий, плюс 3 сводных PDF;
-- `index.html` — офлайн-страница с таблицей, фильтрами, скачиванием CSV
-  и всеми графиками.
+- `assets/reports/sensor-temperature-scientific-report-20241202-20261103.pdf`
+  — оформленный отчёт с аннотацией, методикой и подписями всех девяти рисунков;
+- `index.html` — галерея со всеми графиками и ссылками на скачивание PDF
+  и CSV.
 
 ## Research environment
 
@@ -42,8 +44,9 @@ The notebook template is `notebooks/analysis-template.ipynb`; citation
 metadata is in `CITATION.cff`.
 
 Intermediate heatmaps, depth-wise temperature lines, amplitude profiles, and
-summary PDFs are generated with `make figures`; project agent rules and
-publication requirements are in `AGENTS.md`.
+summary PDFs are generated with `make figures`. The scientific report HTML and
+PDF are regenerated with `make report`; project agent rules and publication
+requirements are in `AGENTS.md`.
 
 The static gallery is generated with `make site` into `index.html`. It shows
 all nine published PNG charts and one link to `data/daily_temperature_means.csv`.

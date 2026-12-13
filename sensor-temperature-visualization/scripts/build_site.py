@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "daily_temperature_means.csv"
+REPORT_PATH = ROOT / "assets" / "reports" / "sensor-temperature-scientific-report-20241202-20261103.pdf"
 OUTPUT_PATH = ROOT / "index.html"
 
 FIGURES = [
@@ -47,6 +48,7 @@ def build_page():
     header, main, footer {{ width: min(1440px, calc(100% - 32px)); margin: 0 auto; }}
     header {{ display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px 0; }}
     h1 {{ margin: 0; font-size: clamp(25px, 3.5vw, 37px); }}
+    .header-links {{ display: flex; gap: 10px; flex-wrap: wrap; }}
     .data-link {{ display: inline-block; border: 1px solid var(--accent); border-radius: 999px; padding: 9px 18px; color: var(--accent); background: white; text-decoration: none; font-weight: 650; }}
     .gallery {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; padding-bottom: 24px; }}
     .card {{ margin: 0; background: white; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }}
@@ -58,7 +60,10 @@ def build_page():
 <body>
   <header>
     <h1>Температурные карты и графики</h1>
-    <a class="data-link" href="data/daily_temperature_means.csv" download>Данные (CSV)</a>
+    <span class="header-links">
+      <a class="data-link" href="assets/reports/sensor-temperature-scientific-report-20241202-20261103.pdf" download>Скачать PDF</a>
+      <a class="data-link" href="data/daily_temperature_means.csv" download>Данные (CSV)</a>
+    </span>
   </header>
   <main class="gallery">{figure_cards()}</main>
   <footer>Период: 2024-12-02…2026-11-03 · дневные средние, минимумы и максимумы · глубина в см · температура в °C · пропуски не интерполируются</footer>
@@ -75,6 +80,8 @@ def main():
     missing = [filename for _, filename in FIGURES if not (ROOT / "assets" / "figures" / filename).is_file()]
     if missing:
         raise FileNotFoundError(f"missing figures: {', '.join(missing)}")
+    if not REPORT_PATH.is_file():
+        raise FileNotFoundError(f"report PDF is missing: {REPORT_PATH.relative_to(ROOT)}")
     OUTPUT_PATH.write_text(build_page(), encoding="utf-8")
     print(f"data_file={DATA_PATH.relative_to(ROOT)}")
     print(f"figures={len(FIGURES)}")

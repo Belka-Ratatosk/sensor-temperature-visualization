@@ -1,7 +1,7 @@
 # Author: Лада Косова
 PYTHON := python
 
-.PHONY: data audit figures site format lint check setup-hooks publish
+.PHONY: data audit figures report site format lint check setup-hooks publish
 
 data:
 	$(PYTHON) scripts/build_daily_csv.py
@@ -12,7 +12,10 @@ audit:
 figures:
 	$(PYTHON) scripts/make_intermediate_figures.py
 
-site:
+report:
+	$(PYTHON) scripts/build_report.py
+
+site: report
 	$(PYTHON) scripts/build_site.py
 
 format:

@@ -12,6 +12,7 @@
     header, main, footer { width: min(1440px, calc(100% - 32px)); margin: 0 auto; }
     header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px 0; }
     h1 { margin: 0; font-size: clamp(25px, 3.5vw, 37px); }
+    .header-links { display: flex; gap: 10px; flex-wrap: wrap; }
     .data-link { display: inline-block; border: 1px solid var(--accent); border-radius: 999px; padding: 9px 18px; color: var(--accent); background: white; text-decoration: none; font-weight: 650; }
     .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; padding-bottom: 24px; }
     .card { margin: 0; background: white; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
@@ -23,7 +24,10 @@
 <body>
   <header>
     <h1>Температурные карты и графики</h1>
-    <a class="data-link" href="data/daily_temperature_means.csv" download>Данные (CSV)</a>
+    <span class="header-links">
+      <a class="data-link" href="assets/reports/sensor-temperature-scientific-report-20241202-20261103.pdf" download>Скачать PDF</a>
+      <a class="data-link" href="data/daily_temperature_means.csv" download>Данные (CSV)</a>
+    </span>
   </header>
   <main class="gallery"><figure class="card"><img src="assets/figures/tunka-valley-temperature-heatmap-20241202-20261103.png" alt="Температурная карта — Тункинская долина" loading="lazy"><figcaption>Температурная карта — Тункинская долина</figcaption></figure><figure class="card"><img src="assets/figures/tunka-valley-temperature-lines-20241202-20261103.png" alt="График по глубинам — Тункинская долина" loading="lazy"><figcaption>График по глубинам — Тункинская долина</figcaption></figure><figure class="card"><img src="assets/figures/tunka-valley-temperature-amplitude-20241202-20261103.png" alt="График амплитуд — Тункинская долина" loading="lazy"><figcaption>График амплитуд — Тункинская долина</figcaption></figure><figure class="card"><img src="assets/figures/borgoy-steppe-termocosa-temperature-heatmap-20250919-20261103.png" alt="Температурная карта — Боргойская степь, termocosa" loading="lazy"><figcaption>Температурная карта — Боргойская степь, termocosa</figcaption></figure><figure class="card"><img src="assets/figures/borgoy-steppe-termocosa-temperature-lines-20250919-20261103.png" alt="График по глубинам — Боргойская степь, termocosa" loading="lazy"><figcaption>График по глубинам — Боргойская степь, termocosa</figcaption></figure><figure class="card"><img src="assets/figures/borgoy-steppe-termocosa-temperature-amplitude-20250919-20261103.png" alt="График амплитуд — Боргойская степь, termocosa" loading="lazy"><figcaption>График амплитуд — Боргойская степь, termocosa</figcaption></figure><figure class="card"><img src="assets/figures/borgoy-steppe-termostatica-temperature-heatmap-20250919-20261103.png" alt="Температурная карта — Боргойская степь, termostatica" loading="lazy"><figcaption>Температурная карта — Боргойская степь, termostatica</figcaption></figure><figure class="card"><img src="assets/figures/borgoy-steppe-termostatica-temperature-lines-20250919-20261103.png" alt="График по глубинам — Боргойская степь, termostatica" loading="lazy"><figcaption>График по глубинам — Боргойская степь, termostatica</figcaption></figure><figure class="card"><img src="assets/figures/borgoy-steppe-termostatica-temperature-amplitude-20250919-20261103.png" alt="График амплитуд — Боргойская степь, termostatica" loading="lazy"><figcaption>График амплитуд — Боргойская степь, termostatica</figcaption></figure></main>
   <footer>Период: 2024-12-02…2026-11-03 · дневные средние, минимумы и максимумы · глубина в см · температура в °C · пропуски не интерполируются</footer>
