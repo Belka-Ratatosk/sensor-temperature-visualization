@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Приложение А. Температурный профиль грунта</title>
+  <style>
+    @page { size: A4; margin: 22mm 20mm 20mm; }
+    html { print-color-adjust: exact; }
+    body { margin: 0; color: #17212b; font: 10.5pt/1.48 "Times New Roman", "Liberation Serif", serif; }
+    .appendix-title { height: 210mm; display: grid; align-content: center; justify-items: center; text-align: center; break-after: page; }
+    .kind { text-transform: uppercase; letter-spacing: .18em; font-size: 8.5pt; color: #506174; }
+    h1 { max-width: 158mm; margin: 4mm 0 5mm; font-size: 20pt; line-height: 1.22; }
+    .subtitle { max-width: 156mm; margin: 0; font-size: 11.5pt; color: #334150; }
+    .title-meta { margin-top: 8mm; font-size: 9.5pt; line-height: 1.5; color: #334150; }
+    h2 { margin: 6mm 0 3mm; font-size: 13pt; line-height: 1.25; }
+    h3 { margin: 5mm 0 2mm; font-size: 10.5pt; }
+    p, li { text-align: justify; hyphens: auto; }
+    p { margin: 0 0 2.5mm; }
+    section { break-inside: avoid; }
+    .data-page { break-before: page; }
+    .page-context { height: 5mm; margin-bottom: 3mm; border-bottom: .3pt solid #96a1ad; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #657380; }
+    .figure-page { break-before: page; padding-top: 0; }
+    .figure-page img { display: block; width: 100%; max-height: 196mm; object-fit: contain; border: .2pt solid #d6dbe2; }
+    figcaption { margin-top: 4mm; font-size: 9.5pt; line-height: 1.38; text-align: justify; }
+    .method-list { margin: 0; padding-left: 5mm; }
+    .method-list li { margin-bottom: 1.5mm; }
+    .series-table { width: 100%; border-collapse: collapse; margin-top: 2mm; font-size: 8.6pt; line-height: 1.35; }
+    .series-table caption { caption-side: top; padding-bottom: 1.5mm; text-align: left; font-size: 9pt; }
+    .series-table th, .series-table td { border: .2pt solid #96a1ad; padding: 2mm; vertical-align: top; text-align: left; }
+    .series-table th { background: #f3f5f7; font-weight: 700; }
+    .contents { margin: 2mm 0 0; padding: 0; list-style: none; columns: 2; column-gap: 9mm; font-size: 8.9pt; }
+    .contents li { margin-bottom: 1.5mm; break-inside: avoid; text-align: left; }
+    .data-line { margin-top: 6mm; padding-top: 3mm; border-top: .3pt solid #96a1ad; font-size: 9pt; }
+  </style>
+</head>
+<body>
+  <section class="appendix-title">
+    <div class="kind">Приложение А</div>
+    <h1>Визуализация температурного профиля грунта на разной глубине</h1>
+    <p class="subtitle">Тункинская долина и Боргойская степь; периоды наблюдений 02.12.2024—03.11.2026 и 19.09.2025—03.11.2026</p>
+    <div class="title-meta">
+      Дополнение к научной работе · Автор и ответственность за метаданные: Лада Косова<br>
+      Дата составления: 13 декабря 2026 г. · Дневное агрегирование, без интерполяции
+    </div>
+  </section>
+
+  <section>
+    <h2>Назначение приложения</h2>
+    <p>Приложение содержит полный иллюстративный блок к научной работе. Для каждой из трёх заглублённых датчиковых цепочек приведены температурная карта «дата—глубина», временные линии по глубинам и вертикальный профиль температурных амплитуд. Материалы позволяют сопоставить сезонный ход температуры и его затухание с глубиной.</p>
+
+    <h2>Материалы и методы</h2>
+    <ul class="method-list">
+      <li>Использованы три серии логгеров: <strong>termocosa_2024</strong> (Тункинская долина), <strong>termocosa_2025</strong> и <strong>termostatica_tc</strong> (Боргойская степь).</li>
+      <li>Глубины приведены в сантиметрах от поверхности. Служебные каналы t0 в Боргойской степи исключены.</li>
+      <li>Значения вне диапазона −60…45 °C отбракованы. Сбойная строка логгера termocosa_2024 за 2025-02-09 04:51:00 удалена целиком.</li>
+      <li>Для каждых даты, серии и глубины рассчитаны число наблюдений, среднее, минимум и максимум.</li>
+      <li>Пропуски не интерполировались. Температура на картах и линиях указана в °C; амплитуда — в K.</li>
+    </ul>
+
+  </section>
+
+  <section class="data-page">
+    <h2>Характеристика серий</h2>
+    <table class="series-table">
+      <caption>Таблица А.1. Наблюдательные серии и дневной массив данных</caption>
+      <thead><tr><th>Серия</th><th>Место</th><th>Период</th><th>Глубины</th><th>Строк</th></tr></thead>
+      <tbody>
+        <tr><td>termocosa_2024</td><td>Тункинская долина</td><td>02.12.2024—03.11.2026</td><td>0—300 см, шаг 30 см</td><td>6 392</td></tr>
+        <tr><td>termocosa_2025</td><td>Боргойская степь</td><td>19.09.2025—03.11.2026</td><td>3—278 см, заданная цепочка</td><td>4 821</td></tr>
+        <tr><td>termostatica_tc</td><td>Боргойская степь</td><td>19.09.2025—03.11.2026</td><td>1—279 см, заданная цепочка</td><td>6 015</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Содержание иллюстраций</h2>
+    <ol class="contents">
+      <li><strong>Рисунок А.1.</strong> Тункинская долина: температурная карта</li><li><strong>Рисунок А.2.</strong> Тункинская долина: температура по глубинам</li><li><strong>Рисунок А.3.</strong> Тункинская долина: амплитуды температуры</li><li><strong>Рисунок А.4.</strong> Боргойская степь, termocosa: температурная карта</li><li><strong>Рисунок А.5.</strong> Боргойская степь, termocosa: температура по глубинам</li><li><strong>Рисунок А.6.</strong> Боргойская степь, termocosa: амплитуды температуры</li><li><strong>Рисунок А.7.</strong> Боргойская степь, termostatica: температурная карта</li><li><strong>Рисунок А.8.</strong> Боргойская степь, termostatica: температура по глубинам</li><li><strong>Рисунок А.9.</strong> Боргойская степь, termostatica: амплитуды температуры</li>
+    </ol>
+
+    <h3>Доступность и воспроизводимость</h3>
+    <p>Исходный дневной набор содержит 17 228 строк. Файл <code>data/daily_temperature_means.csv</code> содержит дату, место, серию, канал, глубину, число наблюдений, среднее, минимум и максимум температуры.</p>
+    <p class="data-line">Графики воспроизводятся командой <code>make figures</code>; настоящее приложение — командой <code>make report</code>.</p>
+  </section>
+  <section class="figure-page"><div class="page-context">Приложение А · Температурный профиль грунта</div><h2>Рисунок А.1. Тункинская долина: температурная карта</h2><img src="../figures/tunka-valley-temperature-heatmap-20241202-20261103.png" alt="Тункинская долина: температурная карта"><figcaption><strong>Рисунок А.1.</strong> Дневные средние температуры по дате и глубине. Светлые ячейки означают отсутствие валидных наблюдений. Глубина указана в сантиметрах, температура — в градусах Цельсия.</figcaption></section><section class="figure-page"><div class="page-context">Приложение А · Температурный профиль грунта</div><h2>Рисунок А.2. Тункинская долина: температура по глубинам</h2><img src="../figures/tunka-valley-temperature-lines-20241202-20261103.png" alt="Тункинская долина: температура по глубинам"><figcaption><strong>Рисунок А.2.</strong> Дневные средние значения температуры; каждая линия соответствует одному датчику. Разрывы линий показывают дни без наблюдений, данные не интерполированы.</figcaption></section><section class="figure-page"><div class="page-context">Приложение А · Температурный профиль грунта</div><h2>Рисунок А.3. Тункинская долина: амплитуды температуры</h2><img src="../figures/tunka-valley-temperature-amplitude-20241202-20261103.png" alt="Тункинская долина: амплитуды температуры"><figcaption><strong>Рисунок А.3.</strong> Разность между максимумом и минимумом температуры за весь период наблюдений. По оси глубин — сантиметры, по оси амплитуд — кельвины.</figcaption></section><section class="figure-page"><div class="page-context">Приложение А · Температурный профиль грунта</div><h2>Рисунок А.4. Боргойская степь, termocosa: температурная карта</h2><img src="../figures/borgoy-steppe-termocosa-temperature-heatmap-20250919-20261103.png" alt="Боргойская степь, termocosa: температурная карта"><figcaption><strong>Рисунок А.4.</strong> Дневные средние температуры для серии termocosa. Служебный канал t0 исключён; глубины заданы цепочкой датчиков.</figcaption></section><section class="figure-page"><div class="page-context">Приложение А · Температурный профиль грунта</div><h2>Рисунок А.5. Боргойская степь, termocosa: температура по глубинам</h2><img src="../figures/borgoy-steppe-termocosa-temperature-lines-20250919-20261103.png" alt="Боргойская степь, termocosa: температура по глубинам"><figcaption><strong>Рисунок А.5.</strong> Дневные средние значения для каждой глубины серии termocosa. Пустые точки соответствуют отсутствию валидных наблюдений.</figcaption></section><section class="figure-page"><div class="page-context">Приложение А · Температурный профиль грунта</div><h2>Рисунок А.6. Боргойская степь, termocosa: амплитуды температуры</h2><img src="../figures/borgoy-steppe-termocosa-temperature-amplitude-20250919-20261103.png" alt="Боргойская степь, termocosa: амплитуды температуры"><figcaption><strong>Рисунок А.6.</strong> Профиль амплитуд после исключения значений вне физического диапазона −60…45 °C.</figcaption></section><section class="figure-page"><div class="page-context">Приложение А · Температурный профиль грунта</div><h2>Рисунок А.7. Боргойская степь, termostatica: температурная карта</h2><img src="../figures/borgoy-steppe-termostatica-temperature-heatmap-20250919-20261103.png" alt="Боргойская степь, termostatica: температурная карта"><figcaption><strong>Рисунок А.7.</strong> Дневные средние температуры для серии termostatica. Служебный канал t0 не используется.</figcaption></section><section class="figure-page"><div class="page-context">Приложение А · Температурный профиль грунта</div><h2>Рисунок А.8. Боргойская степь, termostatica: температура по глубинам</h2><img src="../figures/borgoy-steppe-termostatica-temperature-lines-20250919-20261103.png" alt="Боргойская степь, termostatica: температура по глубинам"><figcaption><strong>Рисунок А.8.</strong> Изменение дневных средних температур на каждой глубине серии termostatica.</figcaption></section><section class="figure-page"><div class="page-context">Приложение А · Температурный профиль грунта</div><h2>Рисунок А.9. Боргойская степь, termostatica: амплитуды температуры</h2><img src="../figures/borgoy-steppe-termostatica-temperature-amplitude-20250919-20261103.png" alt="Боргойская степь, termostatica: амплитуды температуры"><figcaption><strong>Рисунок А.9.</strong> Профиль температурных амплитуд для серии termostatica. Разность температур численно одинакова в °C и K.</figcaption></section>
+</body>
+</html>

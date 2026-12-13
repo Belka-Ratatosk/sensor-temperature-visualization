@@ -5,8 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = ROOT / "assets" / "reports"
-HTML_PATH = OUTPUT_DIR / "sensor-temperature-scientific-report-20241202-20261103.html"
-PDF_PATH = OUTPUT_DIR / "sensor-temperature-scientific-report-20241202-20261103.pdf"
+HTML_PATH = OUTPUT_DIR / "sensor-temperature-appendix-20241202-20261103.html"
+PDF_PATH = OUTPUT_DIR / "sensor-temperature-appendix-20241202-20261103.pdf"
 DATA_PATH = ROOT / "data" / "daily_temperature_means.csv"
 
 FIGURES = [
@@ -71,14 +71,24 @@ def escape(value):
     return html.escape(str(value), quote=True)
 
 
+def contents_items():
+    items = []
+    for item in FIGURES:
+        label = f"А.{item['number']}"
+        items.append(f"<li><strong>Рисунок {label}.</strong> {escape(item['title'])}</li>")
+    return "".join(items)
+
+
 def figure_sections():
     sections = []
     for item in FIGURES:
+        label = f"А.{item['number']}"
         sections.append(
             '<section class="figure-page">'
-            f'<h2>Рисунок {item["number"]}. {escape(item["title"])}</h2>'
+            '<div class="page-context">Приложение А · Температурный профиль грунта</div>'
+            f'<h2>Рисунок {label}. {escape(item["title"])}</h2>'
             f'<img src="../figures/{item["file"]}" alt="{escape(item["title"])}">'
-            f'<figcaption><strong>Рисунок {item["number"]}.</strong> {escape(item["caption"])}</figcaption>'
+            f'<figcaption><strong>Рисунок {label}.</strong> {escape(item["caption"])}</figcaption>'
             "</section>"
         )
     return "".join(sections)
@@ -89,44 +99,51 @@ def build_html():
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <title>Температурный профиль грунта: научный отчёт</title>
+  <title>Приложение А. Температурный профиль грунта</title>
   <style>
-    @page {{ size: A4; margin: 20mm 18mm 18mm; }}
+    @page {{ size: A4; margin: 22mm 20mm 20mm; }}
     html {{ print-color-adjust: exact; }}
     body {{ margin: 0; color: #17212b; font: 10.5pt/1.48 "Times New Roman", "Liberation Serif", serif; }}
-    .cover {{ height: 245mm; display: grid; align-content: center; justify-items: center; text-align: center; }}
-    .kind {{ text-transform: uppercase; letter-spacing: .16em; font-size: 9pt; color: #506174; }}
-    h1 {{ max-width: 165mm; margin: 14mm 0 6mm; font-size: 22pt; line-height: 1.25; }}
-    .subtitle {{ max-width: 150mm; margin: 0; font-size: 13pt; }}
-    .cover-meta {{ margin-top: 20mm; font-size: 11pt; }}
-    h2 {{ margin: 0 0 5mm; font-size: 14pt; line-height: 1.25; }}
-    h3 {{ margin: 6mm 0 2mm; font-size: 11.5pt; }}
-    p {{ margin: 0 0 3mm; text-align: justify; hyphens: auto; }}
+    .appendix-title {{ height: 210mm; display: grid; align-content: center; justify-items: center; text-align: center; break-after: page; }}
+    .kind {{ text-transform: uppercase; letter-spacing: .18em; font-size: 8.5pt; color: #506174; }}
+    h1 {{ max-width: 158mm; margin: 4mm 0 5mm; font-size: 20pt; line-height: 1.22; }}
+    .subtitle {{ max-width: 156mm; margin: 0; font-size: 11.5pt; color: #334150; }}
+    .title-meta {{ margin-top: 8mm; font-size: 9.5pt; line-height: 1.5; color: #334150; }}
+    h2 {{ margin: 6mm 0 3mm; font-size: 13pt; line-height: 1.25; }}
+    h3 {{ margin: 5mm 0 2mm; font-size: 10.5pt; }}
+    p, li {{ text-align: justify; hyphens: auto; }}
+    p {{ margin: 0 0 2.5mm; }}
     section {{ break-inside: avoid; }}
-    .figure-page {{ break-before: page; padding-top: 2mm; }}
+    .data-page {{ break-before: page; }}
+    .page-context {{ height: 5mm; margin-bottom: 3mm; border-bottom: .3pt solid #96a1ad; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #657380; }}
+    .figure-page {{ break-before: page; padding-top: 0; }}
     .figure-page img {{ display: block; width: 100%; max-height: 196mm; object-fit: contain; border: .2pt solid #d6dbe2; }}
     figcaption {{ margin-top: 4mm; font-size: 9.5pt; line-height: 1.38; text-align: justify; }}
     .method-list {{ margin: 0; padding-left: 5mm; }}
     .method-list li {{ margin-bottom: 1.5mm; }}
-    .data-line {{ margin-top: 8mm; font-size: 9.5pt; }}
+    .series-table {{ width: 100%; border-collapse: collapse; margin-top: 2mm; font-size: 8.6pt; line-height: 1.35; }}
+    .series-table caption {{ caption-side: top; padding-bottom: 1.5mm; text-align: left; font-size: 9pt; }}
+    .series-table th, .series-table td {{ border: .2pt solid #96a1ad; padding: 2mm; vertical-align: top; text-align: left; }}
+    .series-table th {{ background: #f3f5f7; font-weight: 700; }}
+    .contents {{ margin: 2mm 0 0; padding: 0; list-style: none; columns: 2; column-gap: 9mm; font-size: 8.9pt; }}
+    .contents li {{ margin-bottom: 1.5mm; break-inside: avoid; text-align: left; }}
+    .data-line {{ margin-top: 6mm; padding-top: 3mm; border-top: .3pt solid #96a1ad; font-size: 9pt; }}
   </style>
 </head>
 <body>
-  <section class="cover">
-    <div class="kind">Научно-аналитический отчёт</div>
-    <h1>Температурный профиль грунта на разной глубине</h1>
-    <p class="subtitle">Тункинская долина и Боргойская степь, 02.12.2024—03.11.2026</p>
-    <div class="cover-meta">
-      Автор и ответственность за метаданные: Лада Косова<br>
-      Дата отчёта: 13 декабря 2026 г.<br>
-      Визуализация: 9 рисунков
+  <section class="appendix-title">
+    <div class="kind">Приложение А</div>
+    <h1>Визуализация температурного профиля грунта на разной глубине</h1>
+    <p class="subtitle">Тункинская долина и Боргойская степь; периоды наблюдений 02.12.2024—03.11.2026 и 19.09.2025—03.11.2026</p>
+    <div class="title-meta">
+      Дополнение к научной работе · Автор и ответственность за метаданные: Лада Косова<br>
+      Дата составления: 13 декабря 2026 г. · Дневное агрегирование, без интерполяции
     </div>
   </section>
 
   <section>
-    <h2>Аннотация</h2>
-    <p>Отчёт представляет температурные наблюдения трёх заглублённых датчиковых цепочек. Для каждой серии построены температурная карта «дата—глубина», временные линии по глубинам и профиль амплитуд. Материалы позволяют оценить сезонный ход температуры и его затухание с глубиной.</p>
-    <p>Показания агрегированы в дневные значения без заполнения пропусков. Сбойные и физически неправдоподобные значения исключены; пустые области обозначают отсутствие валидных наблюдений.</p>
+    <h2>Назначение приложения</h2>
+    <p>Приложение содержит полный иллюстративный блок к научной работе. Для каждой из трёх заглублённых датчиковых цепочек приведены температурная карта «дата—глубина», временные линии по глубинам и вертикальный профиль температурных амплитуд. Материалы позволяют сопоставить сезонный ход температуры и его затухание с глубиной.</p>
 
     <h2>Материалы и методы</h2>
     <ul class="method-list">
@@ -137,9 +154,28 @@ def build_html():
       <li>Пропуски не интерполировались. Температура на картах и линиях указана в °C; амплитуда — в K.</li>
     </ul>
 
-    <h3>Доступность данных</h3>
-    <p>Исходный дневной набор содержит 17 228 строк: Тункинская долина — 6 392, серия termocosa — 4 821, серия termostatica — 6 015. Файл <code>data/daily_temperature_means.csv</code> содержит дату, место, серию, канал, глубину, число наблюдений и статистики температуры.</p>
-    <p class="data-line">Рисунки 1—9 воспроизводятся из дневного набора командой <code>make figures</code>; настоящий отчёт — командой <code>make report</code>.</p>
+  </section>
+
+  <section class="data-page">
+    <h2>Характеристика серий</h2>
+    <table class="series-table">
+      <caption>Таблица А.1. Наблюдательные серии и дневной массив данных</caption>
+      <thead><tr><th>Серия</th><th>Место</th><th>Период</th><th>Глубины</th><th>Строк</th></tr></thead>
+      <tbody>
+        <tr><td>termocosa_2024</td><td>Тункинская долина</td><td>02.12.2024—03.11.2026</td><td>0—300 см, шаг 30 см</td><td>6 392</td></tr>
+        <tr><td>termocosa_2025</td><td>Боргойская степь</td><td>19.09.2025—03.11.2026</td><td>3—278 см, заданная цепочка</td><td>4 821</td></tr>
+        <tr><td>termostatica_tc</td><td>Боргойская степь</td><td>19.09.2025—03.11.2026</td><td>1—279 см, заданная цепочка</td><td>6 015</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Содержание иллюстраций</h2>
+    <ol class="contents">
+      {contents_items()}
+    </ol>
+
+    <h3>Доступность и воспроизводимость</h3>
+    <p>Исходный дневной набор содержит 17 228 строк. Файл <code>data/daily_temperature_means.csv</code> содержит дату, место, серию, канал, глубину, число наблюдений, среднее, минимум и максимум температуры.</p>
+    <p class="data-line">Графики воспроизводятся командой <code>make figures</code>; настоящее приложение — командой <code>make report</code>.</p>
   </section>
   {figure_sections()}
 </body>

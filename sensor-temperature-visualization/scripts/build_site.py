@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "daily_temperature_means.csv"
-REPORT_PATH = ROOT / "assets" / "reports" / "sensor-temperature-scientific-report-20241202-20261103.pdf"
+REPORT_PATH = ROOT / "assets" / "reports" / "sensor-temperature-appendix-20241202-20261103.pdf"
 OUTPUT_PATH = ROOT / "index.html"
 
 FIGURES = [
@@ -61,7 +61,7 @@ def build_page():
   <header>
     <h1>Температурные карты и графики</h1>
     <span class="header-links">
-      <a class="data-link" href="assets/reports/sensor-temperature-scientific-report-20241202-20261103.pdf" download>Скачать PDF</a>
+      <a class="data-link" href="assets/reports/sensor-temperature-appendix-20241202-20261103.pdf" download>Скачать PDF (приложение)</a>
       <a class="data-link" href="data/daily_temperature_means.csv" download>Данные (CSV)</a>
     </span>
   </header>
