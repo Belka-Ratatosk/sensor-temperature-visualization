@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW_ROOT = ROOT / "assets" / "raw"
 OUTPUT = ROOT / "data" / "daily_temperature_means.csv"
 TERMOSTATICA_FOLDER = "xwwd1ssztifruk5oawucizos6w_termostatica_tc_2025-09-19-2026-11-03"
+PHYSICAL_TEMPERATURE_RANGE_C = (-60.0, 45.0)
 
 SOURCE_BY_FOLDER = {
     "s467t5grh3ge3yxqt6wfxjtzny_termocosa_20250919-20261103": "termocosa_2025",
@@ -54,7 +55,14 @@ def parse_temperature(value):
         temperature = float(value)
     except (TypeError, ValueError):
         return None
-    return temperature if math.isfinite(temperature) else None
+    if not math.isfinite(temperature):
+        return None
+    minimum_temperature, maximum_temperature = PHYSICAL_TEMPERATURE_RANGE_C
+    return (
+        temperature
+        if minimum_temperature <= temperature <= maximum_temperature
+        else None
+    )
 
 
 def read_file(path):
@@ -101,9 +109,10 @@ def main():
                 date = timestamp.date().isoformat()
                 valid_readings = False
                 for sensor_index, temperature in temperatures.items():
-                    if sensor_index not in DEPTHS_BY_SOURCE[source]:
-                        continue
-                    if temperature is not None:
+                    if (
+                        sensor_index in DEPTHS_BY_SOURCE[source]
+                        and temperature is not None
+                    ):
                         grouped[(source, date, sensor_index)].append(temperature)
                         valid_readings = True
                 if valid_readings:
@@ -115,7 +124,7 @@ def main():
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     with OUTPUT.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.writer(stream)
+        writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(
             [
                 "date",

@@ -32,8 +32,9 @@ make lint
 The notebook template is `notebooks/analysis-template.ipynb`; citation
 metadata is in `CITATION.cff`.
 
-Intermediate visualizations are generated with `make figures`; project agent
-rules and publication requirements are in `AGENTS.md`.
+Intermediate heatmaps, depth-wise temperature lines, amplitude profiles, and
+summary PDFs are generated with `make figures`; project agent rules and
+publication requirements are in `AGENTS.md`.
 
 Техническая документация конвейера, кода, библиотек и графиков:
 `docs/project-technical-documentation.md`.

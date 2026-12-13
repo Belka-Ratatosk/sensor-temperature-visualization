@@ -107,11 +107,69 @@ def plot_location_lines(frame, location, output_path):
     return fig
 
 
+def plot_location_amplitudes(frame, location, output_path):
+    """Нарисовать полную температурную амплитуду на каждой глубине."""
+    amplitudes = (
+        frame.groupby("depth_cm")
+        .agg(
+            maximum_temperature_c=("temp_max_c", "max"),
+            minimum_temperature_c=("temp_min_c", "min"),
+        )
+        .sort_index()
+    )
+    amplitudes["amplitude_k"] = (
+        amplitudes["maximum_temperature_c"] - amplitudes["minimum_temperature_c"]
+    )
+    start = frame["date"].min().strftime("%Y-%m-%d")
+    end = frame["date"].max().strftime("%Y-%m-%d")
+
+    fig, ax = plt.subplots(figsize=(12, 6))
+    ax.plot(
+        amplitudes.index,
+        amplitudes["amplitude_k"],
+        color="#1976d2",
+        marker="o",
+        markersize=6,
+        linewidth=2,
+        alpha=0.94,
+    )
+    for depth, row in amplitudes.iterrows():
+        ax.annotate(
+            f"{row['amplitude_k']:.1f} K",
+            (depth, row["amplitude_k"]),
+            textcoords="offset points",
+            xytext=(0, 9),
+            ha="center",
+            fontsize=9,
+        )
+
+    ax.set_title(f"{location} — амплитуда температуры по глубинам")
+    ax.set_xlabel("Глубина датчика, см")
+    ax.set_ylabel("Амплитуда, K")
+    ax.set_xticks(amplitudes.index)
+    ax.margins(x=0.04)
+    fig.text(
+        0.01,
+        0.01,
+        f"Период: {start} — {end}. Разница между максимумом и минимумом за весь "
+        "период по валидным наблюдениям; разница °C численно равна разнице K.",
+        ha="left",
+        va="bottom",
+        fontsize=9,
+    )
+    fig.savefig(output_path, metadata={"Author": "Лада Косова"})
+    plt.close(fig)
+    return fig
+
+
 def main():
     FIGURES.mkdir(parents=True, exist_ok=True)
     data = pd.read_csv(DATA, parse_dates=["date"])
     heatmap_pdf_path = FIGURES / "temperature-heatmaps-intermediate.pdf"
-    heatmap_metadata = {"Author": "Лада Косова", "Title": "Temperature heatmaps by depth"}
+    heatmap_metadata = {
+        "Author": "Лада Косова",
+        "Title": "Temperature heatmaps by depth",
+    }
 
     with PdfPages(heatmap_pdf_path, metadata=heatmap_metadata) as pdf:
         for location, frame in data.groupby("location", sort=False):
@@ -138,6 +196,23 @@ def main():
             print(output_path.relative_to(ROOT))
 
     print(line_pdf_path.relative_to(ROOT))
+
+    amplitude_pdf_path = FIGURES / "temperature-amplitude-intermediate.pdf"
+    amplitude_metadata = {
+        "Author": "Лада Косова",
+        "Title": "Temperature amplitude by depth",
+    }
+    with PdfPages(amplitude_pdf_path, metadata=amplitude_metadata) as pdf:
+        for location, frame in data.groupby("location", sort=False):
+            slug = LOCATION_PROFILES[location]
+            start = frame["date"].min().strftime("%Y%m%d")
+            end = frame["date"].max().strftime("%Y%m%d")
+            output_path = FIGURES / f"{slug}-temperature-amplitude-{start}-{end}.png"
+            figure = plot_location_amplitudes(frame, location, output_path)
+            pdf.savefig(figure)
+            print(output_path.relative_to(ROOT))
+
+    print(amplitude_pdf_path.relative_to(ROOT))
 
 
 if __name__ == "__main__":

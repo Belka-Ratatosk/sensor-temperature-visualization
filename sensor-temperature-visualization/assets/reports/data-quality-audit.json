@@ -1,6 +1,11 @@
 {
   "duplicate_date_source_depth_rows": [],
   "temperature_order_violation_rows": 0,
+  "physical_temperature_range_c": [
+    -60.0,
+    45.0
+  ],
+  "temperature_range_violation_rows": 0,
   "sources": {
     "termocosa_2024": {
       "location": "Тункинская долина",
@@ -266,7 +271,8 @@
           "reading_count": 242
         }
       ],
-      "temperature_order_violations": 0
+      "temperature_order_violations": 0,
+      "temperature_range_violations": 0
     },
     "termocosa_2025": {
       "location": "Боргойская степь (termocosa)",
@@ -530,7 +536,7 @@
         {
           "date": "2026-10-13",
           "depth_cm": 203,
-          "reading_count": 534
+          "reading_count": 533
         },
         {
           "date": "2026-10-13",
@@ -558,7 +564,8 @@
           "reading_count": 544
         }
       ],
-      "temperature_order_violations": 0
+      "temperature_order_violations": 0,
+      "temperature_range_violations": 0
     },
     "termostatica_tc": {
       "location": "Боргойская степь (termostatica)",
@@ -868,7 +875,8 @@
           "reading_count": 1309
         }
       ],
-      "temperature_order_violations": 0
+      "temperature_order_violations": 0,
+      "temperature_range_violations": 0
     }
   },
   "raw_inventory": {
