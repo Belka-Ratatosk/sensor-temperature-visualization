@@ -17,6 +17,15 @@ Author: Лада Косова.
 Дневной набор содержит 17 228 строк: Тункинская долина — 6 392, Боргойская
 степь `termocosa` — 4 821, Боргойская степь `termostatica` — 6 015.
 
+## Project outputs
+
+- `data/daily_temperature_means.csv` — очищенный дневной набор: дата,
+  место, серия, канал, глубина, число наблюдений, среднее, минимум и максимум;
+- `assets/figures/` — 9 PNG: тепловые карты, линии по глубинам и амплитуды
+  для трёх серий, плюс 3 сводных PDF;
+- `index.html` — офлайн-страница с таблицей, фильтрами, скачиванием CSV
+  и всеми графиками.
+
 ## Research environment
 
 The pinned Nix flake provides Python, pandas, SciPy, Matplotlib, Pandoc,
