@@ -22,7 +22,7 @@ lint:
 check: lint
 
 setup-hooks:
-	git config core.hooksPath .githooks
+	git config core.hooksPath "$$(git rev-parse --show-prefix).githooks"
 
 publish:
 	test -n "$(FILE)"
