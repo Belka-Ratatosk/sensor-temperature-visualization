@@ -14,6 +14,9 @@ RAW_ROOT = ROOT / "assets" / "raw"
 OUTPUT = ROOT / "data" / "daily_temperature_means.csv"
 TERMOSTATICA_FOLDER = "xwwd1ssztifruk5oawucizos6w_termostatica_tc_2025-09-19-2026-11-03"
 PHYSICAL_TEMPERATURE_RANGE_C = (-60.0, 45.0)
+CORRUPTED_LOGGER_ROWS = {
+    ("termocosa_2024", "2025-02-09T04:51:00"),
+}
 
 SOURCE_BY_FOLDER = {
     "s467t5grh3ge3yxqt6wfxjtzny_termocosa_20250919-20261103": "termocosa_2025",
@@ -98,6 +101,7 @@ def main():
     grouped = defaultdict(list)
     processed_files = 0
     empty_files = 0
+    rejected_rows = 0
 
     for source_dir in sorted(RAW_ROOT.iterdir()):
         if not source_dir.is_dir():
@@ -106,6 +110,9 @@ def main():
         for path in source_dir.glob("*.csv.gz"):
             records = 0
             for timestamp, temperatures in read_file(path):
+                if (source, timestamp.isoformat()) in CORRUPTED_LOGGER_ROWS:
+                    rejected_rows += 1
+                    continue
                 date = timestamp.date().isoformat()
                 valid_readings = False
                 for sensor_index, temperature in temperatures.items():
@@ -156,6 +163,7 @@ def main():
     print(f"files_with_data={processed_files}")
     print(f"empty_or_invalid_files={empty_files}")
     print(f"output_rows={len(grouped)}")
+    print(f"rejected_logger_rows={rejected_rows}")
 
 
 if __name__ == "__main__":
