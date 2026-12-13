@@ -36,6 +36,11 @@ Intermediate heatmaps, depth-wise temperature lines, amplitude profiles, and
 summary PDFs are generated with `make figures`; project agent rules and
 publication requirements are in `AGENTS.md`.
 
+The static browser view is generated from the tidy dataset with `make site`
+into `index.html`. It embeds the daily table for offline use, filters it by
+location, depth, date, and metric, links the downloadable CSV, and shows every
+published PNG and summary PDF.
+
 ## Automatic publication
 
 After cloning, run `make setup-hooks` once. Every commit updates the local
