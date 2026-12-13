@@ -46,9 +46,11 @@ summary PDFs are generated with `make figures`; project agent rules and
 publication requirements are in `AGENTS.md`.
 
 The static browser view is generated from the tidy dataset with `make site`
-into `index.html`. It embeds the daily table for offline use, filters it by
-location, depth, date, and metric, links the downloadable CSV, and shows every
-published PNG and summary PDF.
+into `index.html`. It loads `data/daily_temperature_means.csv`, filters the
+table by location, depth, date, and metric, links the downloadable CSV, and
+shows every published PNG and summary PDF. Because browsers restrict local
+`fetch`, serve the repository with `python3 -m http.server 8000` and open
+`http://localhost:8000/`.
 
 ## Automatic publication
 

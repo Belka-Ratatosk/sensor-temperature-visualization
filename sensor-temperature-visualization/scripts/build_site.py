@@ -11,33 +11,33 @@ FIGURE_GROUPS = [
     {
         "title": "Тункинская долина",
         "figures": [
-            ("Тепловая карта", "tunka-valley-temperature-heatmap-20241202-20261103.png"),
-            ("Линии по глубинам", "tunka-valley-temperature-lines-20241202-20261103.png"),
-            ("Амплитуды", "tunka-valley-temperature-amplitude-20241202-20261103.png"),
+            ("Температурная карта", "tunka-valley-temperature-heatmap-20241202-20261103.png"),
+            ("График по глубинам", "tunka-valley-temperature-lines-20241202-20261103.png"),
+            ("График амплитуд", "tunka-valley-temperature-amplitude-20241202-20261103.png"),
         ],
     },
     {
         "title": "Боргойская степь — termocosa",
         "figures": [
-            ("Тепловая карта", "borgoy-steppe-termocosa-temperature-heatmap-20250919-20261103.png"),
-            ("Линии по глубинам", "borgoy-steppe-termocosa-temperature-lines-20250919-20261103.png"),
-            ("Амплитуды", "borgoy-steppe-termocosa-temperature-amplitude-20250919-20261103.png"),
+            ("Температурная карта", "borgoy-steppe-termocosa-temperature-heatmap-20250919-20261103.png"),
+            ("График по глубинам", "borgoy-steppe-termocosa-temperature-lines-20250919-20261103.png"),
+            ("График амплитуд", "borgoy-steppe-termocosa-temperature-amplitude-20250919-20261103.png"),
         ],
     },
     {
         "title": "Боргойская степь — termostatica",
         "figures": [
-            ("Тепловая карта", "borgoy-steppe-termostatica-temperature-heatmap-20250919-20261103.png"),
-            ("Линии по глубинам", "borgoy-steppe-termostatica-temperature-lines-20250919-20261103.png"),
-            ("Амплитуды", "borgoy-steppe-termostatica-temperature-amplitude-20250919-20261103.png"),
+            ("Температурная карта", "borgoy-steppe-termostatica-temperature-heatmap-20250919-20261103.png"),
+            ("График по глубинам", "borgoy-steppe-termostatica-temperature-lines-20250919-20261103.png"),
+            ("График амплитуд", "borgoy-steppe-termostatica-temperature-amplitude-20250919-20261103.png"),
         ],
     },
 ]
 
 REPORTS = [
-    ("Сводный PDF: тепловые карты", "temperature-heatmaps-intermediate.pdf"),
-    ("Сводный PDF: линии", "temperature-lines-intermediate.pdf"),
-    ("Сводный PDF: амплитуды", "temperature-amplitude-intermediate.pdf"),
+    ("PDF: температурные карты", "temperature-heatmaps-intermediate.pdf"),
+    ("PDF: графики по глубинам", "temperature-lines-intermediate.pdf"),
+    ("PDF: графики амплитуд", "temperature-amplitude-intermediate.pdf"),
 ]
 
 
@@ -88,7 +88,6 @@ def report_section():
 
 
 def build_page():
-    csv_text = escape(CSV_PATH.read_text(encoding="utf-8").strip())
     return f"""<!doctype html>
 <html lang="ru">
 <head>
@@ -145,22 +144,22 @@ def build_page():
   <div class="hero">
     <span class="eyebrow">Лада Косова · Sensor temperature visualization</span>
     <h1>Температура в грунте</h1>
-    <p class="lead">Три датчиковые цепочки, дневные средние значения и все готовые графики: тепловые карты, линии по глубинам и профили амплитуд.</p>
+    <p class="lead">Три датчиковые цепочки, дневные средние значения и все готовые графики: температурные карты, графики по глубинам и графики амплитуд.</p>
     <nav class="hero-links">
       <a class="button" href="#data">Данные</a>
-      <a class="button secondary" href="#figures">Все графики</a>
+      <a class="button secondary" href="#figures">Графики</a>
       <a class="button secondary" href="data/daily_temperature_means.csv" download>Скачать CSV</a>
     </nav>
   </div>
 </header>
 <main>
   <section id="sources" class="panel">
-    <h2>Источники</h2>
+    <h2>Источники данных</h2>
     <ul class="source-list">{source_summary()}</ul>
-    <p class="methodology">Страница показывает подготовленный дневной набор из исходных суточных <code>CSV.GZ</code>. Оригинальные архивы остаются вне git; конвейер и правила фильтрации описаны в документации проекта.</p>
+    <p class="methodology">Страница показывает подготовленный дневной набор из исходных суточных <code>CSV.GZ</code>. Данные читаются из отдельного файла <code>{CSV_PATH.relative_to(ROOT)}</code>; конвейер и правила фильтрации описаны в документации проекта.</p>
   </section>
   <section id="data" class="panel">
-    <h2>Исходный дневной набор</h2>
+    <h2>Данные: дневной CSV</h2>
     <div class="controls">
       <label>Место и серия<select id="source"></select></label>
       <label>Глубина, см<select id="depth"></select></label>
@@ -175,7 +174,7 @@ def build_page():
     <div class="pager"><span id="page-status" class="status"></span><button id="previous">Назад</button><button id="next">Вперёд</button></div>
   </section>
   <section id="figures" class="panel">
-    <h2>Все графики</h2>
+    <h2>Температурные карты и графики</h2>
     {figure_sections()}
     <h3>Сводные отчёты</h3>{report_section()}
   </section>
@@ -192,18 +191,11 @@ def build_page():
   </section>
 </main>
 <footer>Автор артефактов и метаданных: Лада Косова. Сбойная строка логгера termocosa_2024 за 2025-02-09 04:51 исключена целиком; служебные каналы t0 Боргойской степи не используются.</footer>
-<script id="temperature-csv" type="text/csv">{csv_text}</script>
 <script>
 (() => {{
+  let rows = [];
+  let headers = [];
   const numericKeys = new Set(['depth_cm','reading_count','temp_mean_c','temp_min_c','temp_max_c']);
-  const lines = document.getElementById('temperature-csv').textContent.trim().split('\\n');
-  const headers = lines[0].split(',');
-  const rows = lines.slice(1).map(line => {{
-    const values = line.split(',');
-    const row = {{}};
-    headers.forEach((header, index) => {{ row[header] = numericKeys.has(header) ? Number(values[index]) : values[index]; }});
-    return row;
-  }});
   const sourceSelect = document.getElementById('source');
   const depthSelect = document.getElementById('depth');
   const startInput = document.getElementById('start');
@@ -216,7 +208,19 @@ def build_page():
   const nextButton = document.getElementById('next');
   const pageSize = 100;
   let currentPage = 0, sortKey = 'date', sortDirection = 1;
-  sourceSelect.innerHTML = [...new Set(rows.map(row => row.source))].sort().map(source => `<option value="${{source}}">${{source}}</option>`).join('');
+  const initialize = csvText => {{
+    const lines = csvText.trim().split('\\n');
+    headers = lines[0].split(',');
+    rows = lines.slice(1).map(line => {{
+      const values = line.split(',');
+      const row = {{}};
+      headers.forEach((header, index) => {{ row[header] = numericKeys.has(header) ? Number(values[index]) : values[index]; }});
+      return row;
+    }});
+    sourceSelect.innerHTML = [...new Set(rows.map(row => row.source))].sort().map(source => `<option value="${{source}}">${{source}}</option>`).join('');
+    fillDepths();
+    render();
+  }};
   const bounds = source => {{
     const selected = rows.filter(row => row.source === source);
     return {{ depths:[...new Set(selected.map(row => row.depth_cm))].sort((a,b)=>a-b), start:selected[0].date, end:selected.at(-1).date }};
@@ -253,8 +257,13 @@ def build_page():
     link.click();
     URL.revokeObjectURL(link.href);
   }});
-  fillDepths();
-  render();
+  fetch('{CSV_PATH.relative_to(ROOT)}').then(response => {{
+    if (!response.ok) throw new Error(`status ${{response.status}}`);
+    return response.text();
+  }}).then(initialize).catch(error => {{
+    summary.textContent = `Не удалось загрузить data/daily_temperature_means.csv: ${{error.message}}`;
+    summary.style.color = '#b42318';
+  }});
 }})();
 </script>
 </body>
@@ -263,6 +272,7 @@ def build_page():
 
 
 def main():
+    print(f"data_file={CSV_PATH.relative_to(ROOT)}")
     with CSV_PATH.open(encoding="utf-8") as stream:
         row_count = sum(1 for _ in stream) - 1
     OUTPUT_PATH.write_text(build_page(), encoding="utf-8")
