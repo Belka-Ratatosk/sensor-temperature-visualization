@@ -45,12 +45,11 @@ Intermediate heatmaps, depth-wise temperature lines, amplitude profiles, and
 summary PDFs are generated with `make figures`; project agent rules and
 publication requirements are in `AGENTS.md`.
 
-The static browser view is generated from the tidy dataset with `make site`
-into `index.html`. It loads `data/daily_temperature_means.csv`, filters the
-table by location, depth, date, and metric, links the downloadable CSV, and
-shows every published PNG and summary PDF. Because browsers restrict local
-`fetch`, serve the repository with `python3 -m http.server 8000` and open
-`http://localhost:8000/`.
+The static gallery is generated with `make site` into `index.html`. It shows
+all nine published PNG charts and one link to `data/daily_temperature_means.csv`.
+Serve the repository with `python3 -m http.server 8000` and open
+`http://localhost:8000/`. If the server is running one directory above the
+project, open `http://localhost:8000/sensor-temperature-visualization/`.
 
 ## Automatic publication
 

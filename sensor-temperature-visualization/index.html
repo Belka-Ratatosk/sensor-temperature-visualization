@@ -4,177 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Лада Косова">
-  <title>Температура в грунте — данные и графики</title>
+  <title>Температурные карты и графики</title>
   <style>
-    :root { color-scheme: light; --ink:#172331; --muted:#657286; --line:#d8deea; --panel:#fff; --background:#f3f6fb; --accent:#16697a; --accent-soft:#dff3f4; --shadow:0 10px 28px rgba(23,35,49,.08); }
+    :root { color-scheme: light; --ink: #182430; --muted: #627082; --line: #d9e0eb; --background: #f4f7fb; --accent: #16697a; }
     * { box-sizing: border-box; }
-    body { margin:0; background:var(--background); color:var(--ink); font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    main,header,footer { width:min(1440px,calc(100% - 32px)); margin:0 auto; }
-    header { padding:30px 0 12px; }
-    .hero { background:linear-gradient(135deg,#fff,var(--accent-soft)); border:1px solid var(--line); border-radius:20px; padding:26px; box-shadow:var(--shadow); }
-    .eyebrow { display:block; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); font-size:12px; font-weight:700; }
-    h1 { margin:8px 0 10px; font-size:clamp(28px,4vw,44px); line-height:1.1; }
-    .lead { max-width:900px; color:var(--muted); font-size:16px; }
-    .hero-links { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
-    .button { display:inline-block; border:1px solid transparent; border-radius:999px; padding:9px 16px; background:var(--accent); color:#fff; text-decoration:none; font-weight:650; }
-    .button.secondary { background:#fff; color:var(--accent); border-color:var(--accent); }
-    section { margin:22px 0; }
-    .panel { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:20px; box-shadow:var(--shadow); }
-    h2 { margin:0 0 16px; font-size:24px; }
-    h3 { margin:0 0 12px; font-size:18px; }
-    .metadata { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
-    .metadata div { background:#f8fafc; border-radius:12px; padding:12px; min-height:72px; }
-    .label { display:block; color:var(--muted); font-size:12px; font-weight:650; }
-    .source-list,.report-list { margin:0; padding-left:20px; }
-    .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:16px; }
-    label { display:grid; gap:5px; font-size:13px; font-weight:650; }
-    select,input { width:100%; border:1px solid var(--line); border-radius:10px; padding:9px 10px; font:inherit; background:#fff; }
-    .table-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
-    .status { color:var(--muted); }
-    .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:12px; }
-    table { width:100%; border-collapse:collapse; min-width:900px; }
-    th,td { padding:9px 11px; text-align:right; white-space:nowrap; }
-    th { position:sticky; top:0; background:#eaf1f5; cursor:pointer; user-select:none; }
-    th:first-child,td:first-child,th:nth-child(2),td:nth-child(2) { text-align:left; }
-    tbody tr:nth-child(even) { background:#f8fafc; }
-    .pager { display:flex; gap:8px; align-items:center; justify-content:flex-end; margin-top:12px; }
-    .pager button { border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; }
-    .pager button:disabled { opacity:.45; cursor:not-allowed; }
-    .figure-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
-    .figure-card { margin:0; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); }
-    .figure-card img { display:block; width:100%; aspect-ratio:3/2; object-fit:contain; background:#fff; }
-    figcaption { padding:11px 13px; font-size:13px; }
-    .methodology { color:var(--muted); }
-    footer { padding:18px 0 36px; color:var(--muted); font-size:13px; }
-    @media(max-width:640px) { .hero,.panel { padding:17px; border-radius:14px; } .table-actions { align-items:flex-start; flex-direction:column; } }
+    body { margin: 0; background: var(--background); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    header, main, footer { width: min(1440px, calc(100% - 32px)); margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px 0; }
+    h1 { margin: 0; font-size: clamp(25px, 3.5vw, 37px); }
+    .data-link { display: inline-block; border: 1px solid var(--accent); border-radius: 999px; padding: 9px 18px; color: var(--accent); background: white; text-decoration: none; font-weight: 650; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; padding-bottom: 24px; }
+    .card { margin: 0; background: white; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+    .card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; }
+    figcaption { padding: 12px 14px; color: var(--muted); font-size: 14px; }
+    footer { padding: 0 0 28px; color: var(--muted); font-size: 13px; }
   </style>
 </head>
 <body>
-<header>
-  <div class="hero">
-    <span class="eyebrow">Лада Косова · Sensor temperature visualization</span>
-    <h1>Температура в грунте</h1>
-    <p class="lead">Три датчиковые цепочки, дневные средние значения и все готовые графики: температурные карты, графики по глубинам и графики амплитуд.</p>
-    <nav class="hero-links">
-      <a class="button" href="#data">Данные</a>
-      <a class="button secondary" href="#figures">Графики</a>
-      <a class="button secondary" href="data/daily_temperature_means.csv" download>Скачать CSV</a>
-    </nav>
-  </div>
-</header>
-<main>
-  <section id="sources" class="panel">
-    <h2>Источники данных</h2>
-    <ul class="source-list"><li><strong>termocosa_2024</strong> — 2024-12-02…2026-11-03  6 392 строк</li><li><strong>termocosa_2025</strong> — 2025-09-19…2026-11-03  4 821 строк</li><li><strong>termostatica_tc</strong> — 2025-09-19…2026-11-03  6 015 строк</li></ul>
-    <p class="methodology">Страница показывает подготовленный дневной набор из исходных суточных <code>CSV.GZ</code>. Данные читаются из отдельного файла <code>data/daily_temperature_means.csv</code>; конвейер и правила фильтрации описаны в документации проекта.</p>
-  </section>
-  <section id="data" class="panel">
-    <h2>Данные: дневной CSV</h2>
-    <div class="controls">
-      <label>Место и серия<select id="source"></select></label>
-      <label>Глубина, см<select id="depth"></select></label>
-      <label>Дата с<input id="start" type="date"></label>
-      <label>Дата по<input id="end" type="date"></label>
-      <label>Показатель<select id="metric"><option value="temp_mean_c">Средняя, °C</option><option value="temp_min_c">Минимум, °C</option><option value="temp_max_c">Максимум, °C</option><option value="reading_count">Число замеров</option></select></label>
-    </div>
-    <div class="table-actions"><strong id="summary">Загрузка…</strong><button class="button secondary" id="download">Скачать выбранное CSV</button></div>
-    <div class="table-wrap"><table><thead><tr>
-      <th data-key="date">Дата</th><th data-key="location">Место</th><th data-key="source">Серия</th><th data-key="sensor_column">Датчик</th><th data-key="depth_cm">Глубина, см</th><th data-key="reading_count">Замеров</th><th data-key="temp_mean_c">Средняя, °C</th><th data-key="temp_min_c">Минимум, °C</th><th data-key="temp_max_c">Максимум, °C</th>
-    </tr></thead><tbody id="table-body"></tbody></table></div>
-    <div class="pager"><span id="page-status" class="status"></span><button id="previous">Назад</button><button id="next">Вперёд</button></div>
-  </section>
-  <section id="figures" class="panel">
-    <h2>Температурные карты и графики</h2>
-    <section class="figure-group"><h3>Тункинская долина</h3><div class="figure-grid"><figure class="figure-card"><a href="assets/figures/tunka-valley-temperature-heatmap-20241202-20261103.png" target="_blank" rel="noopener"><img src="assets/figures/tunka-valley-temperature-heatmap-20241202-20261103.png" alt="Температурная карта" loading="lazy"></a><figcaption><strong>Температурная карта</strong> — Тункинская долина</figcaption></figure><figure class="figure-card"><a href="assets/figures/tunka-valley-temperature-lines-20241202-20261103.png" target="_blank" rel="noopener"><img src="assets/figures/tunka-valley-temperature-lines-20241202-20261103.png" alt="График по глубинам" loading="lazy"></a><figcaption><strong>График по глубинам</strong> — Тункинская долина</figcaption></figure><figure class="figure-card"><a href="assets/figures/tunka-valley-temperature-amplitude-20241202-20261103.png" target="_blank" rel="noopener"><img src="assets/figures/tunka-valley-temperature-amplitude-20241202-20261103.png" alt="График амплитуд" loading="lazy"></a><figcaption><strong>График амплитуд</strong> — Тункинская долина</figcaption></figure></div></section><section class="figure-group"><h3>Боргойская степь — termocosa</h3><div class="figure-grid"><figure class="figure-card"><a href="assets/figures/borgoy-steppe-termocosa-temperature-heatmap-20250919-20261103.png" target="_blank" rel="noopener"><img src="assets/figures/borgoy-steppe-termocosa-temperature-heatmap-20250919-20261103.png" alt="Температурная карта" loading="lazy"></a><figcaption><strong>Температурная карта</strong> — Боргойская степь — termocosa</figcaption></figure><figure class="figure-card"><a href="assets/figures/borgoy-steppe-termocosa-temperature-lines-20250919-20261103.png" target="_blank" rel="noopener"><img src="assets/figures/borgoy-steppe-termocosa-temperature-lines-20250919-20261103.png" alt="График по глубинам" loading="lazy"></a><figcaption><strong>График по глубинам</strong> — Боргойская степь — termocosa</figcaption></figure><figure class="figure-card"><a href="assets/figures/borgoy-steppe-termocosa-temperature-amplitude-20250919-20261103.png" target="_blank" rel="noopener"><img src="assets/figures/borgoy-steppe-termocosa-temperature-amplitude-20250919-20261103.png" alt="График амплитуд" loading="lazy"></a><figcaption><strong>График амплитуд</strong> — Боргойская степь — termocosa</figcaption></figure></div></section><section class="figure-group"><h3>Боргойская степь — termostatica</h3><div class="figure-grid"><figure class="figure-card"><a href="assets/figures/borgoy-steppe-termostatica-temperature-heatmap-20250919-20261103.png" target="_blank" rel="noopener"><img src="assets/figures/borgoy-steppe-termostatica-temperature-heatmap-20250919-20261103.png" alt="Температурная карта" loading="lazy"></a><figcaption><strong>Температурная карта</strong> — Боргойская степь — termostatica</figcaption></figure><figure class="figure-card"><a href="assets/figures/borgoy-steppe-termostatica-temperature-lines-20250919-20261103.png" target="_blank" rel="noopener"><img src="assets/figures/borgoy-steppe-termostatica-temperature-lines-20250919-20261103.png" alt="График по глубинам" loading="lazy"></a><figcaption><strong>График по глубинам</strong> — Боргойская степь — termostatica</figcaption></figure><figure class="figure-card"><a href="assets/figures/borgoy-steppe-termostatica-temperature-amplitude-20250919-20261103.png" target="_blank" rel="noopener"><img src="assets/figures/borgoy-steppe-termostatica-temperature-amplitude-20250919-20261103.png" alt="График амплитуд" loading="lazy"></a><figcaption><strong>График амплитуд</strong> — Боргойская степь — termostatica</figcaption></figure></div></section>
-    <h3>Сводные отчёты</h3><ul class="report-list"><li><a href="assets/figures/temperature-heatmaps-intermediate.pdf" target="_blank" rel="noopener">PDF: температурные карты</a></li><li><a href="assets/figures/temperature-lines-intermediate.pdf" target="_blank" rel="noopener">PDF: графики по глубинам</a></li><li><a href="assets/figures/temperature-amplitude-intermediate.pdf" target="_blank" rel="noopener">PDF: графики амплитуд</a></li></ul>
-  </section>
-  <section id="methodology" class="panel methodology">
-    <h2>Методика</h2>
-    <div class="metadata">
-      <div><span class="label">Период</span>2024-12-02…2026-11-03</div>
-      <div><span class="label">Агрегация</span>дневные count, mean, min и max</div>
-      <div><span class="label">Глубина</span>сантиметры от поверхности</div>
-      <div><span class="label">Температура</span>°C; амплитуды в K</div>
-      <div><span class="label">Фильтр значений</span>−60…45 °C</div>
-      <div><span class="label">Пропуски</span>не интерполируются</div>
-    </div>
-  </section>
-</main>
-<footer>Автор артефактов и метаданных: Лада Косова. Сбойная строка логгера termocosa_2024 за 2025-02-09 04:51 исключена целиком; служебные каналы t0 Боргойской степи не используются.</footer>
-<script>
-(() => {
-  let rows = [];
-  let headers = [];
-  const numericKeys = new Set(['depth_cm','reading_count','temp_mean_c','temp_min_c','temp_max_c']);
-  const sourceSelect = document.getElementById('source');
-  const depthSelect = document.getElementById('depth');
-  const startInput = document.getElementById('start');
-  const endInput = document.getElementById('end');
-  const metricSelect = document.getElementById('metric');
-  const summary = document.getElementById('summary');
-  const tableBody = document.getElementById('table-body');
-  const pageStatus = document.getElementById('page-status');
-  const previousButton = document.getElementById('previous');
-  const nextButton = document.getElementById('next');
-  const pageSize = 100;
-  let currentPage = 0, sortKey = 'date', sortDirection = 1;
-  const initialize = csvText => {
-    const lines = csvText.trim().split('\n');
-    headers = lines[0].split(',');
-    rows = lines.slice(1).map(line => {
-      const values = line.split(',');
-      const row = {};
-      headers.forEach((header, index) => { row[header] = numericKeys.has(header) ? Number(values[index]) : values[index]; });
-      return row;
-    });
-    sourceSelect.innerHTML = [...new Set(rows.map(row => row.source))].sort().map(source => `<option value="${source}">${source}</option>`).join('');
-    fillDepths();
-    render();
-  };
-  const bounds = source => {
-    const selected = rows.filter(row => row.source === source);
-    return { depths:[...new Set(selected.map(row => row.depth_cm))].sort((a,b)=>a-b), start:selected[0].date, end:selected.at(-1).date };
-  };
-  const fillDepths = () => {
-    const info = bounds(sourceSelect.value);
-    depthSelect.innerHTML = info.depths.map(depth => `<option value="${depth}">${depth} см</option>`).join('');
-    startInput.min = info.start; startInput.max = info.end; endInput.min = info.start; endInput.max = info.end;
-    startInput.value = info.start; endInput.value = info.end;
-  };
-  const filteredRows = () => rows.filter(row => row.source === sourceSelect.value && row.depth_cm === Number(depthSelect.value) && row.date >= startInput.value && row.date <= endInput.value);
-  const sortedRows = () => filteredRows().sort((left,right) => left[sortKey] < right[sortKey] ? -sortDirection : left[sortKey] > right[sortKey] ? sortDirection : 0);
-  const render = () => {
-    const data = sortedRows();
-    const pageCount = Math.max(1, Math.ceil(data.length / pageSize));
-    currentPage = Math.min(currentPage, pageCount - 1);
-    tableBody.innerHTML = data.slice(currentPage * pageSize,(currentPage + 1) * pageSize).map(row => `<tr><td>${row.date}</td><td>${row.location}</td><td>${row.source}</td><td>${row.sensor_column}</td><td>${row.depth_cm}</td><td>${row.reading_count}</td><td>${row.temp_mean_c.toFixed(2)}</td><td>${row.temp_min_c.toFixed(2)}</td><td>${row.temp_max_c.toFixed(2)}</td></tr>`).join('') || '<tr><td colspan="9" style="text-align:center">Нет строк</td></tr>';
-    summary.textContent = `${data.length} строк · ${startInput.value}…${endInput.value}`;
-    pageStatus.textContent = `Страница ${currentPage + 1} из ${pageCount}`;
-    previousButton.disabled = currentPage === 0;
-    nextButton.disabled = currentPage >= pageCount - 1;
-  };
-  sourceSelect.addEventListener('change',() => { fillDepths(); currentPage=0; render(); });
-  [depthSelect,startInput,endInput,metricSelect].forEach(control => control.addEventListener('input',() => { currentPage=0; render(); }));
-  document.querySelectorAll('th').forEach(cell => cell.addEventListener('click',() => { sortDirection = cell.dataset.key === sortKey ? -sortDirection : 1; sortKey = cell.dataset.key; render(); }));
-  previousButton.addEventListener('click',() => { currentPage=Math.max(0,currentPage - 1); render(); });
-  nextButton.addEventListener('click',() => { currentPage += 1; render(); });
-  document.getElementById('download').addEventListener('click',() => {
-    const data = sortedRows();
-    const csv = [headers.join(',')].concat(data.map(row => headers.map(header => row[header]).join(','))).join('\n');
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-    link.download = 'sensor-temperature-selected.csv';
-    link.click();
-    URL.revokeObjectURL(link.href);
-  });
-  fetch('data/daily_temperature_means.csv').then(response => {
-    if (!response.ok) throw new Error(`status ${response.status}`);
-    return response.text();
-  }).then(initialize).catch(error => {
-    summary.textContent = `Не удалось загрузить data/daily_temperature_means.csv: ${error.message}`;
-    summary.style.color = '#b42318';
-  });
-})();
-</script>
+  <header>
+    <h1>Температурные карты и графики</h1>
+    <a class="data-link" href="data/daily_temperature_means.csv" download>Данные (CSV)</a>
+  </header>
+  <main class="gallery"><figure class="card"><img src="assets/figures/tunka-valley-temperature-heatmap-20241202-20261103.png" alt="Температурная карта — Тункинская долина" loading="lazy"><figcaption>Температурная карта — Тункинская долина</figcaption></figure><figure class="card"><img src="assets/figures/tunka-valley-temperature-lines-20241202-20261103.png" alt="График по глубинам — Тункинская долина" loading="lazy"><figcaption>График по глубинам — Тункинская долина</figcaption></figure><figure class="card"><img src="assets/figures/tunka-valley-temperature-amplitude-20241202-20261103.png" alt="График амплитуд — Тункинская долина" loading="lazy"><figcaption>График амплитуд — Тункинская долина</figcaption></figure><figure class="card"><img src="assets/figures/borgoy-steppe-termocosa-temperature-heatmap-20250919-20261103.png" alt="Температурная карта — Боргойская степь, termocosa" loading="lazy"><figcaption>Температурная карта — Боргойская степь, termocosa</figcaption></figure><figure class="card"><img src="assets/figures/borgoy-steppe-termocosa-temperature-lines-20250919-20261103.png" alt="График по глубинам — Боргойская степь, termocosa" loading="lazy"><figcaption>График по глубинам — Боргойская степь, termocosa</figcaption></figure><figure class="card"><img src="assets/figures/borgoy-steppe-termocosa-temperature-amplitude-20250919-20261103.png" alt="График амплитуд — Боргойская степь, termocosa" loading="lazy"><figcaption>График амплитуд — Боргойская степь, termocosa</figcaption></figure><figure class="card"><img src="assets/figures/borgoy-steppe-termostatica-temperature-heatmap-20250919-20261103.png" alt="Температурная карта — Боргойская степь, termostatica" loading="lazy"><figcaption>Температурная карта — Боргойская степь, termostatica</figcaption></figure><figure class="card"><img src="assets/figures/borgoy-steppe-termostatica-temperature-lines-20250919-20261103.png" alt="График по глубинам — Боргойская степь, termostatica" loading="lazy"><figcaption>График по глубинам — Боргойская степь, termostatica</figcaption></figure><figure class="card"><img src="assets/figures/borgoy-steppe-termostatica-temperature-amplitude-20250919-20261103.png" alt="График амплитуд — Боргойская степь, termostatica" loading="lazy"><figcaption>График амплитуд — Боргойская степь, termostatica</figcaption></figure></main>
+  <footer>Период: 2024-12-02…2026-11-03 · дневные средние, минимумы и максимумы · глубина в см · температура в °C · пропуски не интерполируются</footer>
 </body>
 </html>
