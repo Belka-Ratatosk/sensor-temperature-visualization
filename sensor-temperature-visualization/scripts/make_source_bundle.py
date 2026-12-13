@@ -70,7 +70,6 @@ def main():
     tracked_paths = git_text("ls-files", "-z").split("\0")
     selected_paths = sorted(path for path in tracked_paths if included(path))
     branch = git_text("branch", "--show-current")
-    commit = git_text("rev-parse", "--short", "HEAD")
     generated_at = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
 
     sections = [
@@ -78,7 +77,6 @@ def main():
         "",
         "Project: `sensor-temperature-visualization`.",
         f"Branch: `{branch}`.",
-        f"Source commit: `{commit}`.",
         f"Generated: {generated_at}.",
         "Author: Лада Косова.",
         "",
