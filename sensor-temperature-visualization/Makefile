@@ -1,7 +1,7 @@
 # Author: Лада Косова
 PYTHON := python
 
-.PHONY: data audit figures format lint check publish
+.PHONY: data audit figures format lint check setup-hooks publish
 
 data:
 	$(PYTHON) scripts/build_daily_csv.py
@@ -20,6 +20,9 @@ lint:
 	$(PYTHON) -m compileall -q scripts
 
 check: lint
+
+setup-hooks:
+	git config core.hooksPath .githooks
 
 publish:
 	test -n "$(FILE)"

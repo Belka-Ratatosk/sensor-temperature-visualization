@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+head_commit="$(git rev-parse HEAD)"
+git update-ref refs/heads/auto-publish "$head_commit"
