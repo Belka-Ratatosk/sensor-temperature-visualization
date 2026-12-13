@@ -36,5 +36,11 @@ Intermediate heatmaps, depth-wise temperature lines, amplitude profiles, and
 summary PDFs are generated with `make figures`; project agent rules and
 publication requirements are in `AGENTS.md`.
 
+## Automatic publication
+
+After cloning, run `make setup-hooks` once. Every commit updates the local
+`auto-publish` branch; the host watcher pushes that branch to GitHub, so
+normal commits do not require a manual publish request.
+
 Техническая документация конвейера, кода, библиотек и графиков:
 `docs/project-technical-documentation.md`.
